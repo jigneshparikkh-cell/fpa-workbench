@@ -10,8 +10,8 @@ the Excel hub. FP&A Workbench stands on its own: learners don't need the Excel
 hub, but lessons link to it as an optional refresher.
 
 **Now (v0.4):** 31 lessons, 4 case studies and a four-day month-end simulation
-across 10 tracks, 9 quizzes, 3 learning paths (beginner to advanced), a "Meet Cloudberry" page
-and 2 Pro model templates. The full plan is in [docs/CURRICULUM.md](docs/CURRICULUM.md).
+across 10 tracks, 9 quizzes, 3 learning paths (beginner to advanced), a "Meet Cloudberry" page,
+a daily challenge with a streak (`src/content/daily.js`) and 2 Pro model templates. The full plan is in [docs/CURRICULUM.md](docs/CURRICULUM.md).
 
 ## Run it on your computer
 

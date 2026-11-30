@@ -377,7 +377,7 @@ h1:focus{outline:none}
 .cat.soon .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
 .xlref{margin-top:14px}
 .chip.topic{font-family:var(--f-body)}
-@media (max-width:560px){#nav-company{display:none}}
+@media (max-width:560px){#nav-company,#nav-sandbox{display:none}}
 
 .bundlebox{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2);font-size:14px}
 
@@ -388,3 +388,23 @@ h1:focus{outline:none}
 .clock.over .t{color:var(--task)}
 .clock.done{border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:var(--ok-soft)}
 .clock.done .t{color:var(--ok)}
+
+/* Daily challenge */
+.dailycard{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:28px 0 8px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--task) 40%,transparent);border-radius:12px;background:var(--task-soft);color:inherit;text-decoration:none}
+.dailycard:hover{border-color:var(--task)}
+.dailycard .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--task);font-weight:700}
+.dailycard h3{margin:4px 0 2px}
+.dailycard p{margin:0;color:var(--muted)}
+.dailycard.done{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.dailycard.done .lbl{color:var(--ok)}
+.streak{display:flex;flex-direction:column;align-items:center;min-width:72px;line-height:1.1}
+.streak b{font-family:var(--f-display);font-size:30px;color:var(--task)}
+.streak span{font-size:12px;color:var(--muted);text-align:center}
+.streakbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:14px 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2)}
+.week{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.week li{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted)}
+.week li i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-style:normal;font-size:13px;color:var(--ok-ink,#fff)}
+.week li.on i{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.week li.today span{color:var(--ink);font-weight:700}
+a.chip{color:inherit;text-decoration:none}
+a.chip:hover{border-color:var(--accent);color:var(--accent)}

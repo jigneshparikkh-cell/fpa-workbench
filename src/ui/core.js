@@ -1,5 +1,6 @@
 import {tplLinks, tplSection} from "../builder/builder.js";
 import {CATS, DEMO, LESSONS, QUIZZES, ROADMAP} from "../content/index.js";
+import {dailyCard} from "./daily.js";
 import {xlRefresh} from "./universe.js";
 import {jumpBtn, pathBar, pathsSection, tourHTML, verBadge, wireJump, wirePathLinks, wireTour} from "./paths-tour.js";
 import {WKEY, lsDel, lsGet, lsSet, quizBest} from "./tools-practice.js";
@@ -509,6 +510,7 @@ function viewHome(){
       <div class="cta"><a class="btn primary" href="#${nextUp.id}">${done.size?"Continue: ":"Start: "}${esc(nextUp.name)}</a><a class="btn" href="#company">Meet Cloudberry</a></div>
       <div class="stats"><div><b>${LESSONS.length}</b>lessons and cases</div><div><b>${lv("Beginner")}</b>beginner</div><div><b>${lv("Intermediate")+lv("Advanced")}</b>intermediate &amp; advanced</div></div>
     </div><div class="demo"><div id="sheet"></div><div class="cap">This sheet is live. Change an Actual and the variance updates. Positive means favourable.</div></div></div>
+    ${dailyCard()}
     ${pathsSection()}
     <section><h2>Tracks</h2><div class="cats">${CATS.map(catCard).join("")}</div></section>
     ${ROADMAP.length?`<section><h2>Coming next</h2><p class="meta" style="margin:-6px 0 12px">Planned tracks. The order may change based on what learners ask for.</p><div class="cats">${ROADMAP.map(r=>`<div class="cat soon"><div class="lbl">Coming soon</div><h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p><div class="chips">${r.items.map(x=>`<span class="chip topic">${esc(x)}</span>`).join("")}</div></div>`).join("")}</div></section>`:""}

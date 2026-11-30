@@ -5,6 +5,7 @@
 import * as HF from "hyperformula";
 import {createEngine} from "../src/engine/hyperformula-adapter.js";
 import {LESSONS} from "../src/content/index.js";
+import {DAILY} from "../src/content/daily.js";
 
 const E=createEngine(HF.HyperFormula?HF:HF.default,{textFormat:()=>""});
 const a2rc=a=>{const m=/^([A-Z]+)(\d+)$/.exec(a);let c=0;for(const ch of m[1])c=c*26+ch.charCodeAt(0)-64;return {r:+m[2]-1,c:c-1}};
@@ -14,7 +15,7 @@ const key=(k,names)=>{const i=k.lastIndexOf("!");if(i<0)return {si:0,...a2rc(k)}
 
 let bad=0;
 const show=v=>typeof v==="number"?+v.toFixed(4):v&&typeof v==="object"?v.error:v;
-for(const l of LESSONS){
+for(const l of [...LESSONS,...DAILY]){
   if(l.kind==="goalseek"||l.kind==="scenario"||l.kind==="chart"){console.log(`-- ${l.id} (${l.kind}): checked in the browser test`);continue}
   const wb=l.sheets?{sheets:l.sheets.map(s=>({name:s.name,cells:flat(s)})),tables:l.tables||[]}:flat(l);
   const sh=E.create(wb,l.names||{});const names=sh.sheetNames();
