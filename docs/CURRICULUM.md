@@ -86,7 +86,7 @@ Legend: ✅ built in v0.1 · 🔜 planned
 | EBITDA bridge, year over year | Intermediate | ✅ |
 | Writing variance commentary | Intermediate | ✅ |
 | Charts for the board | Beginner | ✅ |
-| One-page board summary | Advanced | 🔜 |
+| One-page board summary (quarter selector with INDEX/MATCH, trend arrows) | Advanced | ✅ |
 
 ## Case studies
 | Case | Level | Status |
@@ -114,7 +114,7 @@ $295,000 vs $242,000; Q1 2027 forecast gap about $12k, closed by new MRR of $33,
 
 ## Learning paths
 - **New to FP&A** (18 lessons): foundations to a first variance pack.
-- **Working analyst fast track** (26): skips basics; materiality, price-volume, unit economics, scenarios, working capital and cash flow, board reporting, all four cases and the four-day month-end simulation.
+- **Working analyst fast track** (27): skips basics; materiality, price-volume, unit economics, scenarios, working capital and cash flow, board reporting, all four cases and the four-day month-end simulation.
 - **SaaS metrics** (7): ARR, retention, CAC, LTV, efficiency, the plan case.
 
 ## Pro templates ($24 one-time; bundle with the Excel hub $39)
