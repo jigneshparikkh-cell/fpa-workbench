@@ -12,9 +12,9 @@ function verBadge(l){
 /* ---------- learning paths ---------- */
 const PATHS=[
   {id:"new",name:"New to FP&A",who:"Starting out, or moving into FP&A from accounting or another role. From the P&L to your first variance pack.",
-   ids:["pnl","margins","growth","bva","fav-unfav","materiality","arr-bridge","revenue-drivers","growth-forecast","seasonality","churn-nrr","cac-payback","scenario-switch","ts-connect","runway","case-month-end"]},
+   ids:["pnl","margins","growth","bva","fav-unfav","materiality","arr-bridge","revenue-drivers","growth-forecast","seasonality","churn-nrr","cac-payback","scenario-switch","ts-connect","runway","board-charts","commentary","case-month-end"]},
   {id:"analyst",name:"Working analyst fast track",who:"Already in finance and good with Excel. Skips the basics and goes straight to the techniques interviews and CFOs ask about.",
-   ids:["materiality","price-volume","headcount-cost","churn-nrr","cac-payback","ltv","rule-of-40","rolling-forecast","scenario-switch","breakeven","scenario-cases","deferred-revenue","working-capital","indirect-cash-flow","case-month-end","case-saas-plan","case-3-statement"]},
+   ids:["materiality","price-volume","headcount-cost","churn-nrr","cac-payback","ltv","rule-of-40","rolling-forecast","scenario-switch","breakeven","scenario-cases","deferred-revenue","working-capital","indirect-cash-flow","kpi-scorecard","revenue-bridge","ebitda-bridge","commentary","case-month-end","case-saas-plan","case-3-statement","case-board-pack"]},
   {id:"saas",name:"SaaS metrics",who:"The numbers SaaS boards and investors watch: ARR, retention, CAC, LTV and efficiency.",
    ids:["arr-bridge","revenue-drivers","churn-nrr","cac-payback","ltv","rule-of-40","case-saas-plan"]}];
 const PATH_KEY="fp.path.v1";

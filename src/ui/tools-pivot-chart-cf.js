@@ -117,19 +117,21 @@ function chartSVG(data,type,series,fmt){
   const top=Math.ceil(max/step)*step,bot=Math.floor(min/step)*step;
   const L=type==="bar"?92:64,Rm=16,T=14,B=type==="bar"?36:40;const pw=W-L-Rm,ph=Ht-T-B;
   let g="";
+  /* One series with negative values: draw the negative bars in the error colour so a fall reads as a fall. */
+  const fill=(si,v)=>series.length===1&&v<0?"var(--err)":col(si);
   if(type==="bar"){
     const x=v=>L+(v-bot)/(top-bot)*pw;const band=ph/cats.length,bw=Math.min(22,(band-10)/series.length);
     for(let t=bot;t<=top+1e-9;t+=step)g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${T+ph}" class="gl"/><text x="${x(t)}" y="${Ht-B+18}" text-anchor="middle" class="tl">${lab(t)}</text>`;
     cats.forEach((c,ci)=>{const y0=T+ci*band+(band-bw*series.length-2*(series.length-1))/2;
       g+=`<text x="${L-8}" y="${T+ci*band+band/2}" text-anchor="end" dominant-baseline="middle" class="tl">${esc(c)}</text>`;
-      vals.forEach((v,si)=>{const y=y0+si*(bw+2);const w=Math.max(0,x(v[ci])-x(0));g+=`<path d="M${x(0)},${y} h${Math.max(0,w-4)} q4,0 4,4 v${bw-8} q0,4 -4,4 h${-Math.max(0,w-4)} Z" fill="${col(si)}"><title>${esc(c)} · ${esc(series[si])}: ${lab(v[ci])}</title></path>`})});
+      vals.forEach((v,si)=>{const y=y0+si*(bw+2);const neg=v[ci]<0,w=Math.abs(x(v[ci])-x(0)),d=neg?-1:1,r=Math.min(4,w);g+=`<path d="M${x(0)},${y} h${d*(w-r)} q${d*r},0 ${d*r},${r} v${bw-2*r} q0,${r} ${-d*r},${r} h${-d*(w-r)} Z" fill="${fill(si,v[ci])}"><title>${esc(c)} · ${esc(series[si])}: ${lab(v[ci])}</title></path>`})});
   }else{
     const y=v=>T+(top-v)/(top-bot)*ph;const band=pw/cats.length;
     for(let t=bot;t<=top+1e-9;t+=step)g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(t)}" y2="${y(t)}" class="gl"/><text x="${L-8}" y="${y(t)}" text-anchor="end" dominant-baseline="middle" class="tl">${lab(t)}</text>`;
     cats.forEach((c,ci)=>g+=`<text x="${L+band*ci+band/2}" y="${Ht-B+20}" text-anchor="middle" class="tl">${esc(c)}</text>`);
     if(type==="column"){const bw=Math.min(28,(band-14)/series.length);
       cats.forEach((c,ci)=>{const x0=L+ci*band+(band-bw*series.length-2*(series.length-1))/2;
-        vals.forEach((v,si)=>{const x=x0+si*(bw+2),h=Math.max(0,y(0)-y(v[ci]));g+=`<path d="M${x},${y(0)} v${-Math.max(0,h-4)} q0,-4 4,-4 h${bw-8} q4,0 4,4 v${Math.max(0,h-4)} Z" fill="${col(si)}"><title>${esc(c)} · ${esc(series[si])}: ${lab(v[ci])}</title></path>`})});
+        vals.forEach((v,si)=>{const x=x0+si*(bw+2),neg=v[ci]<0,h=Math.abs(y(0)-y(v[ci])),d=neg?1:-1,r=Math.min(4,h);g+=`<path d="M${x},${y(0)} v${d*(h-r)} q0,${d*r} ${r},${d*r} h${bw-2*r} q${r},0 ${r},${-d*r} v${-d*(h-r)} Z" fill="${fill(si,v[ci])}"><title>${esc(c)} · ${esc(series[si])}: ${lab(v[ci])}</title></path>`})});
     }else{
       vals.forEach((v,si)=>{const pts=v.map((x,ci)=>[L+band*ci+band/2,y(x)]);
         g+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${col(si)}" stroke-width="2" stroke-linejoin="round"/>`;

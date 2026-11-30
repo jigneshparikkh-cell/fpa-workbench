@@ -41,5 +41,11 @@ threestatement:[
  {q:"Cloudberry bills $16M and recognises $14.6M of revenue. What happens to deferred revenue?",o:["Falls by $1.4M","Rises by $1.4M","Rises by $16M","No change"],a:1,why:"Closing = opening + billings − revenue, so it grows by $1.4M."},
  {q:"Revenue is $14.6M and DSO is 50 days. What is accounts receivable?",o:["$1.46M","$2.0M","$2.92M","$730,000"],a:1,why:"14.6M × 50 ÷ 365 = $2.0M."},
  {q:"Accounts receivable grows by $288,000. On the indirect cash flow, that line is…",o:["+$288,000","−$288,000","Zero, it isn't cash","Shown under capex"],a:1,why:"More receivables means cash not yet collected, so it reduces operating cash."},
- {q:"Cash $7.2M, monthly burn $300,000. What is the runway?",o:["24 months","12 months","30 months","36 months"],a:0,why:"7.2M ÷ 0.3M = 24 months."}]
+ {q:"Cash $7.2M, monthly burn $300,000. What is the runway?",o:["24 months","12 months","30 months","36 months"],a:0,why:"7.2M ÷ 0.3M = 24 months."}],
+board:[
+ {q:"Logo churn target is 10% and actual is 11.5%. Lower is better, amber band 5%. What status?",o:["Green","Amber","Red","It depends on revenue"],a:2,why:"Amber would need churn at or below 10.5%. 11.5% is worse, so it's red."},
+ {q:"In a revenue bridge, budget is $3.33M and the steps add up to −$30,000. Where does the bridge end?",o:["$3.36M","$3.30M","$3.33M","$30,000"],a:1,why:"Budget plus the steps: 3,330,000 − 30,000 = $3.30M, which must equal actual."},
+ {q:"Sales & marketing rose from $3.88M to $4.5M. Its impact in an EBITDA bridge is…",o:["+$620,000","−$620,000","−$4.5M","Zero, it's below EBITDA"],a:1,why:"Higher cost lowers EBITDA: last year minus this year = −$620,000."},
+ {q:"What should variance commentary add that a formula can't?",o:["The variance amount","Whether it's favourable","The reason and what happens next","The percentage"],a:2,why:"Formulas write the 'what'. Only the analyst knows the 'why' and the outlook."},
+ {q:"Which chart best shows ARR against plan over eight quarters?",o:["Pie","Line","Stacked area of every plan","Scatter"],a:1,why:"A trend over time against a target is a line chart with two series."}]
 };

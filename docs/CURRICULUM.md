@@ -78,9 +78,15 @@ Legend: ✅ built in v0.1 · 🔜 planned
 | Cash runway | Beginner | ✅ |
 | Monthly cash forecast | Advanced | 🔜 |
 
-## 8. Board reporting 🔜
-KPI scorecard · Revenue bridge · EBITDA bridge · Writing commentary ·
-One-page board summary
+## 8. Board reporting
+| Lesson | Level | Status |
+|---|---|---|
+| KPI scorecard with RAG status | Intermediate | ✅ |
+| Revenue bridge | Intermediate | ✅ |
+| EBITDA bridge, year over year | Intermediate | ✅ |
+| Writing variance commentary | Intermediate | ✅ |
+| Charts for the board | Beginner | ✅ |
+| One-page board summary | Advanced | 🔜 |
 
 ## Case studies
 | Case | Level | Status |
@@ -88,11 +94,12 @@ One-page board summary
 | Month-end variance pack (6 steps) | Intermediate | ✅ |
 | Build the FY2027 SaaS plan (9 steps) | Advanced | ✅ |
 | Link Cloudberry's three statements (6 steps) | Advanced | ✅ |
+| Build the FY2026 board pack (5 steps) | Advanced | ✅ |
 | Month-end close simulation (timed, multi-day) | Advanced | 🔜 |
 
 ## Learning paths
-- **New to FP&A** (16 lessons): foundations to a first variance pack.
-- **Working analyst fast track** (17): skips basics; materiality, price-volume, unit economics, scenarios, working capital and cash flow, all three cases.
+- **New to FP&A** (18 lessons): foundations to a first variance pack.
+- **Working analyst fast track** (22): skips basics; materiality, price-volume, unit economics, scenarios, working capital and cash flow, board reporting, all four cases.
 - **SaaS metrics** (7): ARR, retention, CAC, LTV, efficiency, the plan case.
 
 ## Pro templates ($24 one-time; bundle with the Excel hub $39)
