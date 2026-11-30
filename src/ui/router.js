@@ -5,6 +5,7 @@ import {viewCompany} from "./company.js";
 import {$, byId, releaseSheet, renderNav, viewErrors, viewHome, viewLesson, viewSandbox} from "./core.js";
 import {pathById, viewPath} from "./paths-tour.js";
 import {viewCF, viewChart, viewPivot} from "./tools-pivot-chart-cf.js";
+import {viewCoach, viewCoachHome} from "./coach.js";
 import {viewDaily} from "./daily.js";
 import {viewDV, viewGoalSeek, viewProgress, viewQuiz, viewScenario} from "./tools-practice.js";
 
@@ -19,6 +20,8 @@ function route(){
   else if(h.startsWith("build-")&&tplById(h.slice(6))){viewBuilder(tplById(h.slice(6)));current("nav-build")}
   else if(h==="daily"){viewDaily();current("nav-daily")}
   else if(h.startsWith("daily-")){viewDaily(h.slice(6));current("nav-daily")}
+  else if(h==="coach")viewCoachHome();
+  else if(h.startsWith("coach-"))viewCoach(h.slice(6));
   else if(h==="company"){viewCompany();current("nav-company")}
   else if(h==="sandbox"){viewSandbox();current("nav-sandbox")}
   else if(h==="errors"){viewErrors();current("nav-errors")}

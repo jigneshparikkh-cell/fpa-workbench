@@ -511,6 +511,11 @@ function viewHome(){
       <div class="stats"><div><b>${LESSONS.length}</b>lessons and cases</div><div><b>${lv("Beginner")}</b>beginner</div><div><b>${lv("Intermediate")+lv("Advanced")}</b>intermediate &amp; advanced</div></div>
     </div><div class="demo"><div id="sheet"></div><div class="cap">This sheet is live. Change an Actual and the variance updates. Positive means favourable.</div></div></div>
     ${dailyCard()}
+    <section><h2>Practise like the job</h2><div class="cats">
+      <a class="cat" href="#iv-variance"><div class="lbl">Interview prep</div><h3>Timed interview cases</h3><p>Walk through a variance, link the statements, screen a SaaS company, make a hiring call. Then answer the follow-ups.</p></a>
+      <a class="cat" href="#coach"><div class="lbl">Commentary coach</div><h3>Write the "why"</h3><p>Turn a variance and the budget owner's notes into CFO-ready commentary, and get it graded.</p></a>
+      <a class="cat" href="#close-day-1"><div class="lbl">Month-end simulation</div><h3>Close December in four days</h3><p>Check actuals, explain variances, reforecast and brief the CFO, against the clock.</p></a>
+    </div></section>
     ${pathsSection()}
     <section><h2>Tracks</h2><div class="cats">${CATS.map(catCard).join("")}</div></section>
     ${ROADMAP.length?`<section><h2>Coming next</h2><p class="meta" style="margin:-6px 0 12px">Planned tracks. The order may change based on what learners ask for.</p><div class="cats">${ROADMAP.map(r=>`<div class="cat soon"><div class="lbl">Coming soon</div><h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p><div class="chips">${r.items.map(x=>`<span class="chip topic">${esc(x)}</span>`).join("")}</div></div>`).join("")}</div></section>`:""}

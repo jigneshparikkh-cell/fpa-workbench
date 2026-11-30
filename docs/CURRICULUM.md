@@ -127,6 +127,10 @@ the learner reveals after answering out loud.
 Fernway is a second, fictional company used only in the screening case, so its
 numbers don't need to match Cloudberry's.
 
+## Practice features
+- **Daily challenge** (`#daily`): one 5-minute task a day from a pool of 21 ("Fix it" or quick calc), with a streak, best streak and last-7-days view. Stored in the browser.
+- **Commentary coach** (`#coach`): 5 variances with budget-owner notes. The learner writes the commentary. A free rubric check scores six criteria (size, direction, cause, timing vs permanent, next step, length). AI feedback is Pro and needs a grading service (docs/AI-GRADING.md).
+
 ## Learning paths
 - **New to FP&A** (18 lessons): foundations to a first variance pack.
 - **Working analyst fast track** (31): skips basics; materiality, price-volume, unit economics, scenarios, working capital and cash flow, board reporting, all four cases, the four-day month-end simulation and the four interview cases.
