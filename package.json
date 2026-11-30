@@ -1,0 +1,26 @@
+{
+  "name": "fpa-workbench",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src",
+    "test": "node tests/smoke.mjs",
+    "check:content": "node tests/answers.mjs"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "hyperformula": "^3.5.0",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.14.0",
+    "playwright": "^1.65.1",
+    "vite": "^8.4.0"
+  }
+}

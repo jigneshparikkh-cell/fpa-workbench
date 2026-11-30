@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FP&amp;A Workbench</title>
+<meta name="description" content="Learn FP&amp;A by doing: budgeting, forecasting, variance analysis, SaaS metrics and scenario planning, practised on live spreadsheets at one fictional SaaS company.">
+<meta name="theme-color" content="#1d4e89">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<header class="top">
+  <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>FP&amp;A Workbench</a>
+  <nav class="topnav" aria-label="Main">
+    <button class="btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="side">Lessons</button>
+    <a class="btn ghost" href="#company" id="nav-company">Cloudberry</a>
+    <a class="btn ghost" href="#sandbox" id="nav-sandbox">Sandbox</a>
+    <a class="btn ghost" href="#build" id="nav-build">Templates</a>
+    <a class="btn ghost" href="#progress" id="nav-progress">Progress</a>
+    <span class="pill" id="progress"><b>0</b> / 0 done</span>
+  </nav>
+</header>
+
+<div class="shell">
+  <aside class="side" id="side" aria-label="Lessons">
+    <div style="display:flex;gap:8px">
+      <input class="search" id="search" type="search" placeholder="Search topics, e.g. churn or variance" autocomplete="off">
+      <button class="btn close" id="closeSide" type="button" style="display:none">Close</button>
+    </div>
+    <div id="nav"></div>
+  </aside>
+  <main id="main" tabindex="-1"><div class="page loading">Loading the spreadsheet engine…</div></main>
+</div>
+<noscript><p style="padding:16px">FP&amp;A Workbench needs JavaScript to run the practice sheets.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
