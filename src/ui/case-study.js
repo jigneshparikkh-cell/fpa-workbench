@@ -16,7 +16,7 @@ const clockAll=()=>lsGet(CLOCK_KEY,{})||{};
 function clockGet(id){return clockAll()[id]||{ms:0,done:false}}
 function clockSet(id,v){const all=clockAll();all[id]=v;lsSet(CLOCK_KEY,all)}
 const mmss=ms=>{const t=Math.floor(ms/1000);return `${String(Math.floor(t/60)).padStart(2,"0")}:${String(t%60).padStart(2,"0")}`};
-function clockHTML(l){return l.timer?`<div class="clock" id="clock" role="timer" aria-live="off"><b>Close clock</b><span class="meta">Target ${l.timer}:00</span><span class="t" id="clkT">00:00</span><button class="btn" id="clkBtn" type="button">Start the clock</button></div>`:""}
+function clockHTML(l){return l.timer?`<div class="clock" id="clock" role="timer" aria-live="off"><b>${l.cat==="interview"?"Interview clock":"Close clock"}</b><span class="meta">Target ${l.timer}:00</span><span class="t" id="clkT">00:00</span><button class="btn" id="clkBtn" type="button">Start the clock</button></div>`:""}
 function mountClock(l){
   if(clockTick){clearInterval(clockTick.id);clockTick.save();clockTick=null}
   if(!l.timer||!$("#clock"))return {stop:()=>null};
@@ -37,7 +37,7 @@ function mountClock(l){
 }
 function clockNote(l,ms){
   if(ms===null||!l.timer)return "";
-  let t=` Closed in <b>${mmss(ms)}</b> against a ${l.timer}:00 target${ms<=l.timer*60000?". Nicely inside it.":". Try it again to beat the target."}`;
+  let t=` ${l.cat==="interview"?"Finished":"Closed"} in <b>${mmss(ms)}</b> against a ${l.timer}:00 target${ms<=l.timer*60000?". Nicely inside it.":". Try it again to beat the target."}`;
   const days=LESSONS.filter(x=>x.cat===l.cat&&x.timer);
   if(days[days.length-1]===l){const c=days.map(x=>clockGet(x.id));
     if(c.every(x=>x.done))t+=` Whole close: <b>${mmss(c.reduce((a,x)=>a+x.ms,0))}</b> against ${days.reduce((a,x)=>a+x.timer,0)} minutes.`}
@@ -60,6 +60,8 @@ function viewCase(l){
       <div id="sheet"></div>
       ${l.chart?`<div class="chartwrap" style="margin-top:14px"><div class="meta" style="margin-bottom:6px">Live chart of ${esc(l.chart.labels)} and ${esc(l.chart.values)} on the ${esc(l.sheets[l.chart.sheet].name)} sheet</div><div class="chartbox" id="chartbox"></div></div>`:""}
     </section>
+    ${l.followups?`<section><h2>What the interviewer asks next</h2><p class="meta" style="margin:-6px 0 12px">Say your answer out loud first, as you would in the room. Then open the model answer and compare.</p>
+      <div class="followups">${l.followups.map((f,k)=>`<details><summary><span class="n">Q${k+1}</span>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</div></section>`:""}
     ${tplLinks(l)}
     <nav class="pager">${prev?`<a href="#${prev.id}"><small>Previous</small>${esc(prev.name)}</a>`:"<span></span>"}${next?`<a class="next" href="#${next.id}"><small>Next</small>${esc(next.name)}</a>`:`<a class="next" href="#sandbox"><small>All done?</small>Open the Sandbox</a>`}</nav>
   </article>`;
