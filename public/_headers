@@ -1,0 +1,10 @@
+# Read by Cloudflare Pages and Netlify. Security headers for every page,
+# and long caching for the hashed files Vite puts in /assets/.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

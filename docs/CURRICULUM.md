@@ -1,0 +1,102 @@
+# FP&A Workbench curriculum
+
+**Audience:** beginners moving into FP&A and working analysts who want practice.
+Learners are assumed to know basic Excel. Optional refresher links point to the
+Excel hub; nothing requires it.
+
+**One company throughout:** Cloudberry Software, a B2B SaaS company with
+about $10M revenue, 610 customers and 85 staff (see `src/content/company.js`).
+Every number in every lesson is Cloudberry's, so ideas connect: the November
+budget vs actual in the variance lessons is the same month the case study closes.
+
+**Levels:** each lesson is tagged Beginner, Intermediate or Advanced.
+
+Legend: ✅ built in v0.1 · 🔜 planned
+
+## 1. FP&A foundations
+| Lesson | Level | Status |
+|---|---|---|
+| The SaaS P&L | Beginner | ✅ |
+| Margins and % of revenue | Beginner | ✅ |
+| Growth rates: YoY and CAGR | Beginner | ✅ |
+| EBITDA and the walk from operating income | Beginner | 🔜 |
+| What FP&A does: the planning calendar | Beginner | 🔜 |
+
+## 2. Variance analysis
+| Lesson | Level | Status |
+|---|---|---|
+| Budget vs actual | Beginner | ✅ |
+| Favourable or unfavourable? | Beginner | ✅ |
+| Which variances need a comment? (materiality) | Intermediate | ✅ |
+| Price and volume variance | Advanced | ✅ |
+| Writing variance commentary | Intermediate | 🔜 |
+| Year-to-date and full-year variances | Intermediate | 🔜 |
+
+## 3. Driver-based planning
+| Lesson | Level | Status |
+|---|---|---|
+| The ARR bridge | Beginner | ✅ |
+| Revenue from drivers | Beginner | ✅ |
+| Headcount-driven costs | Intermediate | ✅ |
+| Hiring plans with start months | Intermediate | 🔜 |
+| Non-headcount opex drivers | Intermediate | 🔜 |
+
+## 4. KPIs & unit economics
+| Lesson | Level | Status |
+|---|---|---|
+| Churn, GRR and NRR | Intermediate | ✅ |
+| CAC and payback period | Intermediate | ✅ |
+| LTV and LTV:CAC | Intermediate | ✅ |
+| Rule of 40 and burn multiple | Advanced | ✅ |
+| Cohort retention tables | Advanced | 🔜 |
+
+## 5. Budgeting & forecasting
+| Lesson | Level | Status |
+|---|---|---|
+| Forecast with a growth rate | Beginner | ✅ |
+| Spreading a budget with seasonality | Intermediate | ✅ |
+| Rolling forecast: actuals + forecast | Intermediate | ✅ |
+| Top-down vs bottom-up budgets | Beginner | 🔜 |
+| Trend forecasts (FORECAST.LINEAR) | Intermediate | 🔜 |
+| 12-month rolling window into next year | Advanced | 🔜 |
+
+## 6. Scenario planning
+| Lesson | Level | Status |
+|---|---|---|
+| A scenario switch (CHOOSE / INDEX) | Intermediate | ✅ |
+| Break-even with Goal Seek | Intermediate | ✅ |
+| Base, upside and downside cases (Scenario Manager) | Intermediate | ✅ |
+| Two-way sensitivity tables | Advanced | 🔜 |
+
+## 7. 3-statement model
+| Lesson | Level | Status |
+|---|---|---|
+| How the three statements connect | Beginner | ✅ |
+| Deferred revenue for annual billing | Intermediate | ✅ |
+| Working capital: AR and AP days | Intermediate | ✅ |
+| The indirect cash flow | Intermediate | ✅ |
+| Cash runway | Beginner | ✅ |
+| Monthly cash forecast | Advanced | 🔜 |
+
+## 8. Board reporting 🔜
+KPI scorecard · Revenue bridge · EBITDA bridge · Writing commentary ·
+One-page board summary
+
+## Case studies
+| Case | Level | Status |
+|---|---|---|
+| Month-end variance pack (6 steps) | Intermediate | ✅ |
+| Build the FY2027 SaaS plan (9 steps) | Advanced | ✅ |
+| Link Cloudberry's three statements (6 steps) | Advanced | ✅ |
+| Month-end close simulation (timed, multi-day) | Advanced | 🔜 |
+
+## Learning paths
+- **New to FP&A** (16 lessons): foundations to a first variance pack.
+- **Working analyst fast track** (17): skips basics; materiality, price-volume, unit economics, scenarios, working capital and cash flow, all three cases.
+- **SaaS metrics** (7): ARR, retention, CAC, LTV, efficiency, the plan case.
+
+## Pro templates ($24 one-time; bundle with the Excel hub $39)
+- **Budget vs actual pack**: favourable variances, %, materiality flags, operating income, chart.
+- **SaaS ARR plan**: 12-month driver-based plan with ARR bridge, revenue, gross profit, CAC, payback.
+
+Planned: 3-statement model, headcount plan, board KPI pack.

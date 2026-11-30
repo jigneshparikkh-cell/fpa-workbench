@@ -1,0 +1,81 @@
+/* 3-statement model track. FY2026 numbers follow on from the other tracks:
+   revenue $12.5M, closing deferred revenue $6.8M, closing cash $7.169M. */
+import {fillRight} from "./helpers.js";
+
+const Q=["C","D","E"];
+
+export const LESSONS_E=[
+{id:"ts-connect", cat:"threestatement", level:"Beginner", name:"How the three statements connect", fns:[], xl:["formulas"],
+ sum:"Follow one number, net income, from the income statement into the balance sheet and the cash flow statement.",
+ syntax:"Net income → Retained earnings (balance sheet) and → first line of the cash flow",
+ why:"Every financial model links three statements. The income statement shows profit, the balance sheet shows what the company owns and owes, and the cash flow shows where cash went. Profit and cash are different things, and the links between the statements explain why.",
+ args:[["Income statement","Revenue minus expenses for the year: net income"],["Retained earnings","All profits (and losses) kept since the company started. Grows by net income each year"],["Cash flow statement","Starts from net income and adjusts it to the cash that actually moved"],["Closing cash","Opening cash plus the year's cash flow. It's the cash line on the balance sheet"]],
+ data:[["Income statement","FY2026"],["Revenue",12500000],["Total expenses",12300000],["Net income"],[],["Balance sheet: retained earnings"],["Opening retained earnings",-3100000],["Closing retained earnings"],[],["Cash flow"],["Net income"],["Non-cash and working capital adjustments",1569000],["Cash from operations"],["Capital expenditure",-600000],["Opening cash",6000000],["Closing cash"]],
+ ex:{B11:"=B4"},
+ fmt:{B:"usd"}, size:[18,3],
+ task:{text:"Link the statements: net income in B4, closing retained earnings in B8, cash from operations in B13 and closing cash in B16.", ans:{B4:"=B2-B3",B8:"=B7+B4",B13:"=B11+B12",B16:"=B15+B13+B14"}, hint:"B4 is revenue minus expenses. B8 adds net income to the opening balance. B13 adds the adjustments to net income. B16 is opening cash plus cash from operations plus capex (already negative)."},
+ tips:["Cloudberry made only $200,000 of profit but generated $1.77M of operating cash. Annual billing up front is the main reason: see the deferred revenue lesson.","Retained earnings is negative because Cloudberry lost money in earlier years. That's normal for a venture-backed company.","Link, never retype. If net income is typed again on the cash flow, the model breaks the first time the P&L changes."]},
+
+{id:"deferred-revenue", cat:"threestatement", level:"Intermediate", name:"Deferred revenue for annual billing", fns:[], xl:["references"],
+ sum:"Track the cash customers pay up front that hasn't been earned as revenue yet.",
+ syntax:"Closing deferred revenue = Opening + Billings − Revenue recognised",
+ why:"Cloudberry invoices a year in advance but earns revenue month by month. The gap sits on the balance sheet as deferred revenue, a liability: Cloudberry owes the service. It's why SaaS companies often have more cash than profit, and why billings is a KPI of its own.",
+ args:[["Billings","Invoices sent in the period. Cash follows soon after"],["Revenue recognised","The part of contracts earned in the period: roughly ARR ÷ 4 per quarter"],["Deferred revenue","Billed but not yet earned. A liability on the balance sheet"],["Seasonality","Q4 billings are high because many annual contracts renew in December"]],
+ data:[["FY2026","Q1","Q2","Q3","Q4"],["Opening deferred revenue",5200000],["Billings",3600000,2800000,3100000,4600000],["Revenue recognised",2950000,3050000,3200000,3300000],["Closing deferred revenue"]],
+ ex:{B5:"=B2+B3-B4"},
+ fmt:{B:"usd",C:"usd",D:"usd",E:"usd"}, size:[7,5],
+ task:{text:"Roll deferred revenue forward for Q2 to Q4: each quarter opens with last quarter's closing balance (C2:E2) and closes with the formula in B5 (C5:E5).", ans:Object.assign(fillRight(2,"={b}5",Q),fillRight(5,"={c}2+{c}3-{c}4",Q)), hint:"C2: =B5. C5: =C2+C3-C4. Select both and Fill right to column E."},
+ tips:["Deferred revenue grows from $5.2M to $6.8M in the year: Cloudberry billed $1.6M more than it recognised. That $1.6M is cash in the bank before it's revenue.","Deferred revenue falls in Q2 and Q3, when renewals are light. A falling balance can be an early warning of weaker sales.","Billings = Revenue + change in deferred revenue. Investors use it as a cash-based growth signal."]},
+
+{id:"working-capital", cat:"threestatement", level:"Intermediate", name:"Working capital: AR and AP days", fns:[], xl:["formulas","references"],
+ sum:"Turn collection and payment days into receivables and payables balances, and see how working capital changes cash.",
+ syntax:"AR = Revenue × DSO ÷ 365      AP = Supplier costs × DPO ÷ 365      Cash impact = −(change in AR − AP)",
+ why:"When customers pay more slowly, revenue stays the same but cash drops. Modelling receivables and payables in days lets you forecast the balance sheet from simple, discussable assumptions, such as 'collections slip from 45 to 50 days'.",
+ args:[["DSO","Days sales outstanding: how long customers take to pay"],["DPO","Days payables outstanding: how long Cloudberry takes to pay suppliers"],["Net working capital","Here, AR minus AP. Cash tied up in day-to-day operations"],["Cash impact","An increase in working capital uses cash, so the sign flips"]],
+ data:[["Working capital","FY2025","FY2026"],["Revenue",10000000,12500000],["Supplier costs (non-payroll)",3000000,3600000],["DSO (days)",45,50],["DPO (days)",30,35],[],["Accounts receivable"],["Accounts payable"],["Net working capital (AR − AP)"],["Cash impact of the change"]],
+ ex:{B7:"=B2*B4/365",B8:"=B3*B5/365",B9:"=B7-B8"},
+ fmt:{B2:"usd",C2:"usd",B3:"usd",C3:"usd",B7:"usd",C7:"usd",B8:"usd",C8:"usd",B9:"usd",C9:"usd",C10:"usd"}, size:[12,3],
+ task:{text:"Fill FY2026's AR, AP and net working capital in C7:C9, then the cash impact of the change in C10.", ans:{C7:"=C2*C4/365",C8:"=C3*C5/365",C9:"=C7-C8",C10:"=-(C9-B9)"}, hint:"C7:C9 follow column B's pattern. C10 is minus (this year's working capital minus last year's)."},
+ tips:["Working capital grew by about $381,000, so it used $381,000 of cash, even though nothing went wrong with sales.","Five extra days of collections on $12.5M of revenue ties up about $171,000. That's why finance teams chase overdue invoices.","Some models also include prepaid expenses and accruals in working capital. AR and AP are the big two."]},
+
+{id:"indirect-cash-flow", cat:"threestatement", level:"Intermediate", name:"The indirect cash flow", fns:["SUM"], xl:["sum-avg-count"],
+ sum:"Start from net income, add back non-cash costs, adjust for working capital, and arrive at operating cash flow and free cash flow.",
+ syntax:"Cash from operations = Net income + D&A − ΔAR + ΔDeferred revenue + ΔAP      Free cash flow = CFO − Capex",
+ why:"The board asks 'how much cash did we generate?', not 'how much profit?'. The indirect method is how almost every company builds its cash flow statement, because it reconciles profit to cash line by line.",
+ args:[["D&A","Depreciation and amortisation: an expense with no cash leaving. Add it back"],["Change in AR","More receivables means cash not yet collected: a negative number"],["Change in deferred revenue","Cash billed ahead of revenue: a positive number"],["Capex","Cash spent on equipment and capitalised software"],["Free cash flow","Operating cash flow minus capex. The cash the business really made"]],
+ data:[["FY2026 cash flow","$"],["Net income",200000],["Depreciation & amortisation",350000],["Change in accounts receivable",-480000],["Change in deferred revenue",1600000],["Change in accounts payable",99000],["Cash from operations"],["Capital expenditure",-600000],["Free cash flow"],[],["Opening cash",6000000],["Closing cash"]],
+ fmt:{B:"usd"}, size:[14,3],
+ task:{text:"Calculate cash from operations (B7), free cash flow (B9) and closing cash (B12).", ans:{B7:"=SUM(B2:B6)",B9:"=B7+B8",B12:"=B11+B9"}, hint:"The working capital lines already carry the right sign, so cash from operations is a SUM. Capex is already negative."},
+ tips:["Free cash flow of $1.17M against net income of $200,000. Deferred revenue does most of the work.","A sign error on working capital is the most common cash flow bug. Ask: did this change bring cash in or send it out?","Closing cash here, $7.169M, is the number the runway lesson starts from."]},
+
+{id:"runway", cat:"threestatement", level:"Beginner", name:"Cash runway", fns:[], xl:["formulas"],
+ sum:"Work out how many months the cash lasts at the current burn, and how fast that changes if costs rise.",
+ syntax:"Net burn = Cash costs − Cash collected      Runway (months) = Cash ÷ Net burn",
+ why:"For any company that isn't yet cash-generative, runway is the number that decides when to raise money or cut costs. Cloudberry's FY2027 hiring plan would turn it cash-negative, so the CEO wants to see the runway before approving it.",
+ args:[["Net burn","Cash going out minus cash coming in, per month"],["Runway","How many months until cash hits zero at that burn"],["Sensitivity","Runway moves a lot with small cost changes, because burn is the gap between two big numbers"],["Rule of thumb","Start raising with 12 to 18 months of runway left"]],
+ data:[["Cash balance",7169000],["Monthly cash collected",1120000],["Monthly cash costs (with the hiring plan)",1420000],["Net burn per month"],["Runway (months)"],["Runway if costs rise 10%"]],
+ ex:{B4:"=B3-B2"},
+ fmt:{B1:"usd",B2:"usd",B3:"usd",B4:"usd"}, size:[8,3],
+ task:{text:"Calculate the runway in B5, then the runway if monthly costs come in 10% higher in B6.", ans:{B5:"=B1/B4",B6:"=B1/(B3*1.1-B2)"}, hint:"Runway is cash ÷ net burn. For B6, raise costs by 10% inside the burn: (B3*1.1-B2)."},
+ tips:["A 10% cost overrun cuts runway from about 24 months to about 16. That's the slide that gets a hiring plan phased.","Runway assumes burn stays flat. If revenue is growing, a month-by-month cash forecast is more accurate.","Round runway down when you report it. Nobody gets credit for the extra 0.9 of a month."]},
+
+{id:"case-3-statement",cat:"cases",kind:"case",level:"Advanced",name:"Link Cloudberry's three statements",fns:["SUM"],xl:["sheets-refs","references"],
+ sum:"Build Cloudberry's FY2027 three-statement model from inputs: income statement, balance sheet, cash flow, and a balance check that comes to zero.",
+ syntax:"Model sheet + an Inputs sheet",
+ why:"The CFO wants the FY2027 plan as linked statements, because the board's question is cash: how much will Cloudberry have at the end of the year? Your model must balance. If total assets don't equal liabilities plus equity, something is missing.",
+ args:[["Income statement","Net income from the inputs"],["Balance sheet roll-forward","Opening + movements = closing for each line"],["Working capital","Receivables from DSO, deferred revenue from billings"],["Indirect cash flow","Net income adjusted to cash"],["Balance check","Assets − (liabilities + equity) = 0"]],
+ sheets:[{name:"Model",data:[["Income statement","FY2027"],["Revenue","=Inputs!B2"],["Operating costs","=Inputs!B3"],["Depreciation & amortisation","=Inputs!B4"],["Net income"],[],
+   ["Balance sheet","Opening","Closing"],["Cash",7169000],["Accounts receivable",1712000],["PP&E",1500000],["Total assets","=SUM(B8:B10)","=SUM(C8:C10)"],
+   ["Deferred revenue",6800000],["Paid-in capital",6681000,"=B13"],["Retained earnings",-3100000],["Total liabilities & equity","=SUM(B12:B14)","=SUM(C12:C14)"],[],
+   ["Cash flow","FY2027"],["Net income"],["Depreciation & amortisation"],["Change in accounts receivable"],["Change in deferred revenue"],["Cash from operations"],["Capital expenditure","=-Inputs!B7"],["Net change in cash"],[],["Balance check"]]},
+  {name:"Inputs",data:[["FY2027 input","Value"],["Revenue",14600000],["Operating costs (cash)",13900000],["Depreciation & amortisation",400000],["Billings",16000000],["DSO (days)",50],["Capital expenditure",700000]]}],
+ fmt:{"Model!B":"usd","Model!C":"usd","Inputs!B2":"usd","Inputs!B3":"usd","Inputs!B4":"usd","Inputs!B5":"usd","Inputs!B7":"usd"},size:[28,4],
+ steps:[
+  {title:"Net income",text:"On Model, calculate FY2027 net income in B5.",ans:{B5:"=B2-B3-B4"},hint:"Revenue minus operating costs minus D&A."},
+  {title:"Closing assets",text:"Fill the closing balances for receivables (C9) and PP&E (C10). AR = revenue × DSO ÷ 365. PP&E = opening + capex − D&A.",ans:{C9:"=Inputs!B2*Inputs!B6/365",C10:"=B10+Inputs!B7-Inputs!B4"},uses:["Inputs!"],hint:"C9: =Inputs!B2*Inputs!B6/365. C10: =B10+Inputs!B7-Inputs!B4."},
+  {title:"Closing liabilities and equity",text:"Fill closing deferred revenue (C12: opening + billings − revenue) and closing retained earnings (C14: opening + net income).",ans:{C12:"=B12+Inputs!B5-Inputs!B2",C14:"=B14+B5"},hint:"C12: =B12+Inputs!B5-Inputs!B2. C14: =B14+B5."},
+  {title:"Operating cash flow",text:"Build the cash flow: net income (B18), D&A (B19), change in AR (B20, negative when AR grows), change in deferred revenue (B21), then cash from operations (B22).",ans:{B18:"=B5",B19:"=B4",B20:"=-(C9-B9)",B21:"=C12-B12",B22:"=SUM(B18:B21)"},hint:"Link B18 and B19 to the income statement. B20: =-(C9-B9). B21: =C12-B12. B22: =SUM(B18:B21)."},
+  {title:"Cash",text:"Capex is already in B23. Calculate the net change in cash (B24), then closing cash on the balance sheet (C8).",ans:{B24:"=B22+B23",C8:"=B8+B24"},hint:"B24 adds cash from operations and capex. C8 is opening cash plus the net change."},
+  {title:"Balance check",text:"In B26, subtract total liabilities & equity from total assets (closing column). It should be zero.",ans:{B26:"=C11-C15"},hint:"=C11-C15. If it isn't zero, a movement is missing from the balance sheet or the cash flow.",answer:"=C11-C15, which shows $0."}],
+ finish:"Model balances. Cloudberry ends FY2027 with $8.28M of cash: $300,000 of profit becomes $1.81M of operating cash, mostly from $1.4M of extra deferred revenue. Try raising DSO to 60 on Inputs and watch cash fall while the balance check stays at zero."}
+];
