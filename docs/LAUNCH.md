@@ -27,6 +27,21 @@ Blockers before taking money:
 - [ ] Privacy policy, terms, refund policy pages
 - [ ] Move lessons to real URLs for search (docs/ARCHITECTURE.md, "Known limits")
 
+## Bundle: Pro for both products ($39 one-time, proposed)
+
+Formula Workbench Pro ($24) + FP&A Workbench Pro ($24) together for $39, about
+19% off buying both. The Pro dialog on each site already shows a "Get both"
+option (`VITE_BUNDLE_*` in `.env.example`); it says "coming soon" until a
+checkout link is set.
+
+Before selling it:
+
+- [ ] One account system shared by both sites (same sign-in provider and user id)
+- [ ] The webhook records which products a purchase covers: `excel`, `fpa`, or both
+- [ ] `isPro()` on each site asks the shared server whether this user owns that product
+- [ ] Bundle checkout product in Lemon Squeezy or Stripe, with its link in `VITE_BUNDLE_CHECKOUT_URL`
+- [ ] Decide upgrades: someone who bought one product pays the $15 difference for the other
+
 ## Step 3: more templates
 
 Add an entry to `src/builder/templates.js`; the builder, preview and `.xlsx`

@@ -68,9 +68,15 @@ Legend: ✅ built in v0.1 · 🔜 planned
 | Base, upside and downside cases (Scenario Manager) | Intermediate | ✅ |
 | Two-way sensitivity tables | Advanced | 🔜 |
 
-## 7. 3-statement model 🔜
-How the three statements connect · Deferred revenue for annual billing ·
-Working capital (AR and AP days) · Indirect cash flow · Cash runway
+## 7. 3-statement model
+| Lesson | Level | Status |
+|---|---|---|
+| How the three statements connect | Beginner | ✅ |
+| Deferred revenue for annual billing | Intermediate | ✅ |
+| Working capital: AR and AP days | Intermediate | ✅ |
+| The indirect cash flow | Intermediate | ✅ |
+| Cash runway | Beginner | ✅ |
+| Monthly cash forecast | Advanced | 🔜 |
 
 ## 8. Board reporting 🔜
 KPI scorecard · Revenue bridge · EBITDA bridge · Writing commentary ·
@@ -81,14 +87,15 @@ One-page board summary
 |---|---|---|
 | Month-end variance pack (6 steps) | Intermediate | ✅ |
 | Build the FY2027 SaaS plan (9 steps) | Advanced | ✅ |
+| Link Cloudberry's three statements (6 steps) | Advanced | ✅ |
 | Month-end close simulation (timed, multi-day) | Advanced | 🔜 |
 
-## Learning paths (v0.1)
-- **New to FP&A** (14 lessons): foundations to a first variance pack.
-- **Working analyst fast track** (13): skips basics; materiality, price-volume, unit economics, scenarios, both cases.
+## Learning paths
+- **New to FP&A** (16 lessons): foundations to a first variance pack.
+- **Working analyst fast track** (17): skips basics; materiality, price-volume, unit economics, scenarios, working capital and cash flow, all three cases.
 - **SaaS metrics** (7): ARR, retention, CAC, LTV, efficiency, the plan case.
 
-## Pro templates (v0.1)
+## Pro templates ($24 one-time; bundle with the Excel hub $39, proposed)
 - **Budget vs actual pack**: favourable variances, %, materiality flags, operating income, chart.
 - **SaaS ARR plan**: 12-month driver-based plan with ARR bridge, revenue, gross profit, CAC, payback.
 

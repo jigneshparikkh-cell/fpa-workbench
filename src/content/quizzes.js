@@ -35,5 +35,11 @@ scenarios:[
  {q:"Which INDEX formula behaves like =CHOOSE($B$1,C4,D4,E4)?",o:["=INDEX(C4:E4,$B$1)","=INDEX($B$1,C4:E4)","=INDEX(C4:E4,1)","=MATCH($B$1,C4:E4)"],a:0,why:"INDEX(range, n) returns the nth item of the range."},
  {q:"Goal Seek's 'By changing cell' must be…",o:["A formula","A value (input) cell","The result cell","A blank cell"],a:1,why:"Goal Seek changes an input until the formula cell hits the target."},
  {q:"Fixed costs $690,000, revenue per customer $1,350, variable costs 25%. Roughly how many customers to break even?",o:["511","681","920","2,044"],a:1,why:"690,000 ÷ (1,350 × 0.75) ≈ 681."},
- {q:"What's a sign of a weak downside case?",o:["It's only slightly below base","It changes several drivers","It shows lower cash","It's shown next to base"],a:0,why:"A downside a whisker below base doesn't help the board plan for a bad year."}]
+ {q:"What's a sign of a weak downside case?",o:["It's only slightly below base","It changes several drivers","It shows lower cash","It's shown next to base"],a:0,why:"A downside a whisker below base doesn't help the board plan for a bad year."}],
+threestatement:[
+ {q:"Where does net income go on the balance sheet?",o:["Cash","Retained earnings","Deferred revenue","Paid-in capital"],a:1,why:"Closing retained earnings = opening + net income."},
+ {q:"Cloudberry bills $16M and recognises $14.6M of revenue. What happens to deferred revenue?",o:["Falls by $1.4M","Rises by $1.4M","Rises by $16M","No change"],a:1,why:"Closing = opening + billings − revenue, so it grows by $1.4M."},
+ {q:"Revenue is $14.6M and DSO is 50 days. What is accounts receivable?",o:["$1.46M","$2.0M","$2.92M","$730,000"],a:1,why:"14.6M × 50 ÷ 365 = $2.0M."},
+ {q:"Accounts receivable grows by $288,000. On the indirect cash flow, that line is…",o:["+$288,000","−$288,000","Zero, it isn't cash","Shown under capex"],a:1,why:"More receivables means cash not yet collected, so it reduces operating cash."},
+ {q:"Cash $7.2M, monthly burn $300,000. What is the runway?",o:["24 months","12 months","30 months","36 months"],a:0,why:"7.2M ÷ 0.3M = 24 months."}]
 };

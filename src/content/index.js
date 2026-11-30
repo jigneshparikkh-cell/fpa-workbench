@@ -3,6 +3,7 @@ import {LESSONS_A} from "./lessons-foundations-variance.js";
 import {LESSONS_B} from "./lessons-drivers-kpis.js";
 import {LESSONS_C} from "./lessons-forecast-scenarios.js";
 import {LESSONS_D} from "./lessons-cases.js";
+import {LESSONS_E} from "./lessons-three-statement.js";
 
 export const CATS=[
   {id:"foundations", name:"FP&A foundations", blurb:"The SaaS P&L, margins and growth rates: the language every FP&A conversation uses."},
@@ -11,11 +12,12 @@ export const CATS=[
   {id:"kpis", name:"KPIs & unit economics", blurb:"Retention, CAC, payback, LTV, the Rule of 40 and the burn multiple."},
   {id:"forecast", name:"Budgeting & forecasting", blurb:"Growth-rate forecasts, seasonality phasing and rolling forecasts."},
   {id:"scenarios", name:"Scenario planning", blurb:"Scenario switches, break-even with Goal Seek, and base, upside and downside cases."},
-  {id:"cases", name:"Case studies", blurb:"Multi-step projects at Cloudberry: a month-end variance pack and a full-year SaaS plan."}
+  {id:"threestatement", name:"3-statement model", blurb:"Link the income statement, balance sheet and cash flow: deferred revenue, working capital, cash flow and runway."},
+  {id:"cases", name:"Case studies", blurb:"Multi-step projects at Cloudberry: a month-end variance pack, a full-year SaaS plan and a linked 3-statement model."}
 ];
 
 const order=CATS.map(c=>c.id);
-export const LESSONS=[...LESSONS_A,...LESSONS_B,...LESSONS_C,...LESSONS_D]
+export const LESSONS=[...LESSONS_A,...LESSONS_B,...LESSONS_C,...LESSONS_D,...LESSONS_E]
   .map((l,i)=>[l,i]).sort((a,b)=>order.indexOf(a[0].cat)-order.indexOf(b[0].cat)||a[1]-b[1]).map(x=>x[0]);
 
 /* Small live P&L on the home page. */

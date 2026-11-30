@@ -21,6 +21,10 @@ const PRO={
   checkoutUrl:env.VITE_CHECKOUT_URL||"",
   priceLabel:env.VITE_PRO_PRICE_LABEL||"$24 one-time",
   testUnlock:env.VITE_PRO_TEST_UNLOCK!=="false",
+  // Bundle: Pro for both Formula Workbench (Excel) and FP&A Workbench.
+  bundleEnabled:env.VITE_BUNDLE_ENABLED!=="false",
+  bundleUrl:env.VITE_BUNDLE_CHECKOUT_URL||"",
+  bundleLabel:env.VITE_BUNDLE_PRICE_LABEL||"$39 one-time",
   key:"fp.pro.v1"
 };
 function isPro(){return lsGet(PRO.key,false)===true}
@@ -32,6 +36,7 @@ function openProDialog(then){
     <p>Building on the site is free. Pro lets you download a real Excel file to keep and share:</p>
     <ul class="tips"><li>Working formulas that recalculate when you change the data</li><li>Formatting, frozen headers and filters</li><li>Dropdown lists and red highlights</li><li>Native Excel charts</li></ul>
     <div class="actions" style="margin-top:14px">${PRO.checkoutUrl?`<a class="btn primary" href="${esc(PRO.checkoutUrl)}" target="_blank" rel="noopener">Upgrade to Pro${PRO.priceLabel?" · "+esc(PRO.priceLabel):""}</a>`:`<button class="btn primary" type="button" disabled>Upgrade to Pro${PRO.priceLabel?" · "+esc(PRO.priceLabel):""} (coming soon)</button>`}<button class="btn" type="button" data-close>Not now</button></div>
+    ${PRO.bundleEnabled?`<div class="bundlebox"><b>Learning Excel too?</b> Get Pro for both Formula Workbench and FP&amp;A Workbench in one purchase.<br>${PRO.bundleUrl?`<a class="btn" href="${esc(PRO.bundleUrl)}" target="_blank" rel="noopener" style="margin-top:8px">Get both${PRO.bundleLabel?" · "+esc(PRO.bundleLabel):""}</a>`:`<button class="btn" type="button" disabled style="margin-top:8px">Get both${PRO.bundleLabel?" · "+esc(PRO.bundleLabel):""} (coming soon)</button>`}</div>`:""}
     ${PRO.testUnlock?`<div class="testbox"><b>Testing only.</b> Payments aren't connected yet. This unlocks downloads in this browser so the export can be tested. Remove it before launch.<br><button class="btn" type="button" id="proTest" style="margin-top:8px">Unlock downloads for testing</button></div>`:""}
   </div>`;
   document.body.appendChild(ov);

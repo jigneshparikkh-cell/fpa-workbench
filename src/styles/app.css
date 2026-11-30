@@ -378,3 +378,5 @@ h1:focus{outline:none}
 .xlref{margin-top:14px}
 .chip.topic{font-family:var(--f-body)}
 @media (max-width:560px){#nav-company{display:none}}
+
+.bundlebox{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2);font-size:14px}
