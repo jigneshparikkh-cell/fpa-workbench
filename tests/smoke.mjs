@@ -100,6 +100,18 @@ await check("board chart lesson can be solved",async()=>{
   await page.waitForSelector("#fb.ok",{timeout:3000});
 });
 
+await check("month-end day 1: clock runs and first step checks",async()=>{
+  await go("#close-day-1");
+  await page.click("#clkBtn");
+  await page.waitForFunction(()=>document.querySelector("#clkBtn").textContent==="Pause",null,{timeout:2000});
+  await typeIn(2,1,"=SUM(GL!D2:D15)");
+  await typeIn(3,1,"=B3-B2");
+  await page.click("#checkBtn");
+  await page.waitForSelector("#fb.ok",{timeout:3000});
+  const t=(await cell(3,1).innerText()).trim();
+  if(!t.includes("26,000"))throw new Error(`difference shows "${t}", expected $26,000`);
+});
+
 await check("no JavaScript errors",async()=>{if(errors.length)throw new Error(errors.join(" | "))});
 
 await browser.close();

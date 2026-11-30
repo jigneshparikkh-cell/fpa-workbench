@@ -380,3 +380,11 @@ h1:focus{outline:none}
 @media (max-width:560px){#nav-company{display:none}}
 
 .bundlebox{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2);font-size:14px}
+
+/* Close clock on the month-end simulation days */
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 4px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2)}
+.clock .t{font-family:var(--f-mono);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;min-width:4.5ch}
+.clock .btn{margin-left:auto}
+.clock.over .t{color:var(--task)}
+.clock.done{border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:var(--ok-soft)}
+.clock.done .t{color:var(--ok)}

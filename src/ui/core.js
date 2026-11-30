@@ -511,7 +511,7 @@ function viewHome(){
     </div><div class="demo"><div id="sheet"></div><div class="cap">This sheet is live. Change an Actual and the variance updates. Positive means favourable.</div></div></div>
     ${pathsSection()}
     <section><h2>Tracks</h2><div class="cats">${CATS.map(catCard).join("")}</div></section>
-    <section><h2>Coming next</h2><p class="meta" style="margin:-6px 0 12px">Planned tracks. The order may change based on what learners ask for.</p><div class="cats">${ROADMAP.map(r=>`<div class="cat soon"><div class="lbl">Coming soon</div><h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p><div class="chips">${r.items.map(x=>`<span class="chip topic">${esc(x)}</span>`).join("")}</div></div>`).join("")}</div></section>
+    ${ROADMAP.length?`<section><h2>Coming next</h2><p class="meta" style="margin:-6px 0 12px">Planned tracks. The order may change based on what learners ask for.</p><div class="cats">${ROADMAP.map(r=>`<div class="cat soon"><div class="lbl">Coming soon</div><h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p><div class="chips">${r.items.map(x=>`<span class="chip topic">${esc(x)}</span>`).join("")}</div></div>`).join("")}</div></section>`:""}
     ${tplSection()}
     <section><h2>How each lesson works</h2><div class="steps">
       <div><h3>Learn the idea</h3><p>The concept in plain words, why the CFO cares, and the formula behind it.</p></div>

@@ -20,7 +20,5 @@ export const COMPANY={
   ]
 };
 
-/* Tracks that are planned but not built yet. Shown on the home page. */
-export const ROADMAP=[
-  {name:"Month-end simulation",blurb:"A timed month-end close at Cloudberry: load actuals, run the variance pack, update the forecast and brief the CFO.",items:["Day 1: load and check actuals","Day 2: variances and commentary","Day 3: reforecast","Day 4: CFO briefing"]}
-];
+/* Tracks that are planned but not built yet. Shown on the home page when not empty. */
+export const ROADMAP=[];
