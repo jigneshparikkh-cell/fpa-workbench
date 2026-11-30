@@ -5,6 +5,7 @@ import {LESSONS_C} from "./lessons-forecast-scenarios.js";
 import {LESSONS_D} from "./lessons-cases.js";
 import {LESSONS_E} from "./lessons-three-statement.js";
 import {LESSONS_F} from "./lessons-board.js";
+import {LESSONS_G} from "./lessons-month-end.js";
 
 export const CATS=[
   {id:"foundations", name:"FP&A foundations", blurb:"The SaaS P&L, margins and growth rates: the language every FP&A conversation uses."},
@@ -15,11 +16,12 @@ export const CATS=[
   {id:"scenarios", name:"Scenario planning", blurb:"Scenario switches, break-even with Goal Seek, and base, upside and downside cases."},
   {id:"threestatement", name:"3-statement model", blurb:"Link the income statement, balance sheet and cash flow: deferred revenue, working capital, cash flow and runway."},
   {id:"board", name:"Board reporting", blurb:"KPI scorecards, revenue and EBITDA bridges, variance commentary and charts that answer the board's questions."},
+  {id:"monthend", name:"Month-end simulation", blurb:"Close December at Cloudberry in four working days: check actuals, explain variances, reforecast and brief the CFO. An optional clock times each day."},
   {id:"cases", name:"Case studies", blurb:"Multi-step projects at Cloudberry: a month-end variance pack, a full-year SaaS plan, a linked 3-statement model and a board pack."}
 ];
 
 const order=CATS.map(c=>c.id);
-export const LESSONS=[...LESSONS_A,...LESSONS_B,...LESSONS_C,...LESSONS_D,...LESSONS_E,...LESSONS_F]
+export const LESSONS=[...LESSONS_A,...LESSONS_B,...LESSONS_C,...LESSONS_D,...LESSONS_E,...LESSONS_F,...LESSONS_G]
   .map((l,i)=>[l,i]).sort((a,b)=>order.indexOf(a[0].cat)-order.indexOf(b[0].cat)||a[1]-b[1]).map(x=>x[0]);
 
 /* Small live P&L on the home page. */

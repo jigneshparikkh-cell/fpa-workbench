@@ -95,11 +95,26 @@ Legend: ✅ built in v0.1 · 🔜 planned
 | Build the FY2027 SaaS plan (9 steps) | Advanced | ✅ |
 | Link Cloudberry's three statements (6 steps) | Advanced | ✅ |
 | Build the FY2026 board pack (5 steps) | Advanced | ✅ |
-| Month-end close simulation (timed, multi-day) | Advanced | 🔜 |
+
+## 9. Month-end simulation
+The December 2026 close in four working days. Each day starts from the numbers the
+day before produced. An optional close clock times each day against a target
+(15, 20, 20 and 15 minutes) and totals the whole close; it never blocks the learner.
+
+| Day | Steps | Level | Status |
+|---|---|---|---|
+| Day 1: Load and check actuals (tie-out, find a double-posted journal, clean SUMIFS) | 5 | Intermediate | ✅ |
+| Day 2: Variances and commentary (materiality, drafted sentences, full-year result) | 6 | Intermediate | ✅ |
+| Day 3: Reforecast the next quarter (roll December actual into Q1 2027, gap to budget) | 6 | Advanced | ✅ |
+| Day 4: Brief the CFO (headline numbers, biggest variance with INDEX/MATCH, KPI RAG, headline sentence) | 5 | Advanced | ✅ |
+
+Key numbers: the GL is $26,000 over the trial balance until duplicate J-1210 is
+excluded; December operating income $9,000 vs $2,000 budget; FY2026 operating income
+$295,000 vs $242,000; Q1 2027 forecast gap about $12k, closed by new MRR of $33,000 a month.
 
 ## Learning paths
 - **New to FP&A** (18 lessons): foundations to a first variance pack.
-- **Working analyst fast track** (22): skips basics; materiality, price-volume, unit economics, scenarios, working capital and cash flow, board reporting, all four cases.
+- **Working analyst fast track** (26): skips basics; materiality, price-volume, unit economics, scenarios, working capital and cash flow, board reporting, all four cases and the four-day month-end simulation.
 - **SaaS metrics** (7): ARR, retention, CAC, LTV, efficiency, the plan case.
 
 ## Pro templates ($24 one-time; bundle with the Excel hub $39)

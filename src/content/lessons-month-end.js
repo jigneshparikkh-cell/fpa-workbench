@@ -1,0 +1,88 @@
+/* Month-end simulation: the December 2026 close at Cloudberry, one case study per working day.
+   Each day starts from the numbers the previous day produced, so the four days tell one story.
+   `timer` turns on the optional close clock (minutes are a target, not a limit). */
+import {fill, fillRight, fmtRange} from "./helpers.js";
+
+const LINES=[["Subscription revenue","Revenue"],["Services revenue","Revenue"],["Cost of revenue","Cost"],["Sales & marketing","Cost"],["Research & development","Cost"],["General & admin","Cost"]];
+const BUDGET=[850000,75000,228000,345000,235000,115000];
+const ACTUAL=[872000,58000,236000,352000,229000,104000];   // Day 1's clean actuals
+const M3=["B","C","D"];
+
+/* December GL export. J-1210 was posted twice: that is the Day 1 problem. */
+const GL=[["J-1201","2026-12-01","Subscription revenue",430000],["J-1202","2026-12-15","Subscription revenue",425000],["J-1203","2026-12-31","Subscription revenue",17000],
+  ["J-1204","2026-12-09","Services revenue",33000],["J-1205","2026-12-22","Services revenue",25000],["J-1206","2026-12-05","Cost of revenue",158000],["J-1207","2026-12-31","Cost of revenue",78000],
+  ["J-1208","2026-12-04","Sales & marketing",210000],["J-1209","2026-12-17","Sales & marketing",116000],["J-1210","2026-12-19","Sales & marketing",26000],
+  ["J-1211","2026-12-31","Research & development",229000],["J-1210","2026-12-19","Sales & marketing",26000],["J-1212","2026-12-11","General & admin",61000],["J-1213","2026-12-29","General & admin",43000]];
+
+const SAY=r=>`=IF(G${r}="Explain",A${r}&" was "&IF(E${r}>=0,"favourable","unfavourable")&" by $"&ROUND(ABS(E${r})/1000,0)&"k ("&ROUND(ABS(F${r})*100,1)&"%).","")`;
+const RAG=r=>`=IF(D${r}="Higher",IF(C${r}>=B${r},"Green",IF(C${r}>=B${r}*0.95,"Amber","Red")),IF(C${r}<=B${r},"Green",IF(C${r}<=B${r}*1.05,"Amber","Red")))`;
+
+export const LESSONS_G=[
+{id:"close-day-1",cat:"monthend",kind:"case",level:"Intermediate",timer:15,name:"Day 1: Load and check actuals",fns:["SUM","COUNTIF","SUMIFS","IF","AND"],xl:["sumifs","and-or"],
+ sum:"Working day 1 of the December close. Tie the general ledger export to the trial balance, find out why it doesn't tie, and load clean actuals by P&L line.",
+ syntax:"Check sheet + the GL export on the GL sheet",
+ why:"It's 9am on 4 January. Accounting has sent the December GL export and the trial balance total. Before anyone looks at a variance, the actuals have to be right: an error you load today becomes a wrong comment in tomorrow's pack and a wrong number in front of the CFO on Thursday.",
+ args:[["Tie-out","GL total minus trial balance total should be zero"],["Running COUNTIF","Flag the second copy of a journal, keep the first"],["SUMIFS with \"<>\"","Total everything except flagged rows"],["SUMIFS by line","Actuals for each P&L line"],["AND","A single ready-to-load status"]],
+ sheets:[{name:"Check",data:[["December 2026 close: checks","Amount"],["Trial balance total",1851000],["GL total"],["Difference"],["GL total, excluding duplicates"],["Difference after fix"],[],["P&L line","Type","Actual"],
+    ...LINES.map(x=>[x[0],x[1]]),[],["Status"]]},
+  {name:"GL",data:[["Ref","Date","Line","Amount","Check"],...GL]}],
+ fmt:{"Check!B2":"usd","Check!B3":"usd","Check!B4":"usd","Check!B5":"usd","Check!B6":"usd","Check!C":"usd","GL!D":"usd"},size:[16,5],
+ steps:[
+  {title:"Tie out",text:"On Check, total the GL amounts (GL!D2:D15) in B3. In B4, subtract the trial balance total in B2. A tie-out shows $0.",ans:{B3:"=SUM(GL!D2:D15)",B4:"=B3-B2"},uses:["GL!"],hint:"B3: =SUM(GL!D2:D15). B4: =B3-B2. It won't be zero: that's the point of checking.",answer:"B3: =SUM(GL!D2:D15). B4: =B3-B2, which shows $26,000."},
+  {title:"Find the duplicate",text:"$26,000 too much. On GL, fill E2:E15 so the second and later copies of a Ref show \"Duplicate\" and everything else stays blank (\"\").",ans:fill("GL!E2","=IF(COUNTIF($A$2:A{r},A{r})>1,\"Duplicate\",\"\")",2,15),uses:["COUNTIF"],hint:"Count how many times the Ref has appeared so far: COUNTIF($A$2:A2, A2). Lock only the start of the range so it grows as you fill down. More than 1 means it's a repeat.",answer:"=IF(COUNTIF($A$2:A2,A2)>1,\"Duplicate\",\"\") in E2, then Fill down to E15. Row 13 (J-1210) is flagged."},
+  {title:"Clean total",text:"Back on Check, total the GL in B5 leaving out the duplicates, then check it against the trial balance in B6.",ans:{B5:"=SUMIFS(GL!D2:D15,GL!E2:E15,\"<>Duplicate\")",B6:"=B5-B2"},uses:["SUMIFS"],hint:"SUMIFS(GL!D2:D15, GL!E2:E15, \"<>Duplicate\") adds every row whose check isn't \"Duplicate\". B6: =B5-B2.",answer:"B5: =SUMIFS(GL!D2:D15,GL!E2:E15,\"<>Duplicate\"). B6: =B5-B2, which is now $0."},
+  {title:"Actuals by line",text:"In C9:C14, total each line's clean actuals: GL amounts where the line matches column A and the row isn't a duplicate.",ans:fill("C9","=SUMIFS(GL!$D$2:$D$15,GL!$C$2:$C$15,A{r},GL!$E$2:$E$15,\"<>Duplicate\")",9,14),uses:["SUMIFS"],hint:"Two conditions: GL!$C$2:$C$15 matches A9, and GL!$E$2:$E$15 is \"<>Duplicate\". Lock the GL ranges, then Fill down."},
+  {title:"Ready to load?",text:"In B16, show \"Ready\" when the fixed difference (B6) is zero and the lines (C9:C14) add up to the trial balance. Otherwise show \"Investigate\".",ans:{B16:"=IF(AND(B6=0,SUM(C9:C14)=B2),\"Ready\",\"Investigate\")"},uses:["AND"],hint:"IF(AND(B6=0, SUM(C9:C14)=B2), \"Ready\", \"Investigate\")."}],
+ finish:"Day 1 done. Journal J-1210 ($26,000 of marketing) was posted twice. Without it the GL ties to the trial balance, and December actuals are loaded. Ask accounting to reverse the duplicate so next month's export is clean."},
+
+{id:"close-day-2",cat:"monthend",kind:"case",level:"Intermediate",timer:20,name:"Day 2: Variances and commentary",fns:["IF","AND","ABS","ROUND","SUMIFS"],xl:["if","and-or"],
+ sum:"Working day 2. Turn Day 1's clean actuals into the December variance pack: favourable variances, materiality flags, draft commentary and the full-year result.",
+ syntax:"Pack sheet with budget and Day 1's actuals",
+ why:"The budget owners want to know by tonight which lines they need to explain. The CFO wants the pack to say, in words, what moved, and how the year finished against budget.",
+ args:[["Favourable variance","Positive always means good, for revenue and costs"],["Materiality","Explain lines that break both thresholds"],["Text formulas","Draft a sentence for each flagged line"],["SUMIFS by type","Operating income from revenue and cost lines"],["Year to date","Add December to January to November"]],
+ sheets:[{name:"Pack",data:[["December 2026","Type","Budget","Actual","Fav / (Unfav)","Var %","Comment?","Draft commentary",null,"$ threshold",10000],
+    ...LINES.map((x,i)=>[x[0],x[1],BUDGET[i],ACTUAL[i],...(i===0?[null,null,null,null,null,"% threshold","5%"]:[])]),
+    [],[null,null,"Budget","Actual","Fav / (Unfav)"],["Operating income, December"],["Operating income, Jan to Nov",null,240000,286000],["Operating income, FY2026"]]},],
+ fmt:Object.assign(fmtRange("C2:E7","usd","Pack!"),fmtRange("C10:E12","usd","Pack!"),{"Pack!F":"pct","Pack!K1":"usd","Pack!K2":"pct"}),size:[13,11],
+ steps:[
+  {title:"Favourable variance",text:"In E2:E7, show the variance so that positive always means favourable: actual minus budget for revenue, budget minus actual for costs.",ans:fill("E2","=IF(B{r}=\"Revenue\",D{r}-C{r},C{r}-D{r})",2,7),uses:["IF"],hint:"IF(B2=\"Revenue\", D2-C2, C2-D2), then Fill down."},
+  {title:"Variance %",text:"In F2:F7, show each variance as a % of budget.",ans:fill("F2","=E{r}/C{r}",2,7),hint:"=E2/C2, then Fill down."},
+  {title:"Flag for commentary",text:"In G2:G7, show \"Explain\" when a line breaks both thresholds in K1 and K2. Otherwise leave it blank (\"\").",ans:fill("G2","=IF(AND(ABS(E{r})>=$K$1,ABS(F{r})>=$K$2),\"Explain\",\"\")",2,7),uses:["AND"],hint:"AND(ABS(E2)>=$K$1, ABS(F2)>=$K$2) inside an IF. Lock the thresholds."},
+  {title:"Draft commentary",text:"In H2:H7, flagged lines get a sentence like \"Services revenue was unfavourable by $17k (22.7%).\" Unflagged lines stay blank.",ans:fill("H2",SAY("{r}").replace(/\$\{r\}/g,"{r}"),2,7),uses:["IF"],hint:"Wrap the sentence in IF(G2=\"Explain\", …, \"\"). Inside: A2&\" was \"&IF(E2>=0,\"favourable\",\"unfavourable\")&\" by $\"&ROUND(ABS(E2)/1000,0)&\"k (\"&ROUND(ABS(F2)*100,1)&\"%).\"",answer:SAY(2)},
+  {title:"December operating income",text:"In C10 and D10, work out budget and actual operating income: revenue lines minus cost lines. Then the variance in E10.",ans:{C10:"=SUMIFS(C2:C7,$B$2:$B$7,\"Revenue\")-SUMIFS(C2:C7,$B$2:$B$7,\"Cost\")",D10:"=SUMIFS(D2:D7,$B$2:$B$7,\"Revenue\")-SUMIFS(D2:D7,$B$2:$B$7,\"Cost\")",E10:"=D10-C10"},uses:["SUMIFS"],hint:"SUMIFS where Type is \"Revenue\", minus SUMIFS where Type is \"Cost\". Lock the Type range and Fill right. E10: =D10-C10."},
+  {title:"Full year",text:"Row 11 holds January to November. In C12:E12, add December to get FY2026 budget, actual and variance.",ans:{C12:"=C10+C11",D12:"=D10+D11",E12:"=D12-C12"},hint:"C12: =C10+C11, Fill right to D12. E12: =D12-C12."}],
+ finish:"Day 2 done. December operating income is $9,000 against a $2,000 budget (+$7,000). Two lines need a story: services revenue (−$17k, −22.7%) and G&A (+$11k, 9.6% under budget). FY2026 operating income finishes at $295,000, $53,000 ahead of budget. Before the drafts go out, replace each one with the reason: the formula knows what moved, not why."},
+
+{id:"close-day-3",cat:"monthend",kind:"case",level:"Advanced",timer:20,name:"Day 3: Reforecast the next quarter",fns:["SUM","IF","ROUND"],xl:["references","sheets-refs"],
+ sum:"Working day 3. Roll December's actual subscription revenue forward into a Q1 2027 forecast, compare it with budget and see whether the gap closes.",
+ syntax:"Forecast sheet + a Drivers sheet",
+ why:"With December closed, the forecast should start from what actually happened, not from the budget. The CFO will ask one question on Thursday: are we on track for Q1?",
+ args:[["Start from actuals","December subscription revenue is January's opening MRR"],["Driver-based roll-forward","Opening + new − churn = closing"],["Cross-sheet $ locking","Drivers stay fixed as you fill right"],["Gap to budget","Forecast minus budget, by month and quarter"],["Status text","A one-line answer to 'are we on track?'"]],
+ sheets:[{name:"Forecast",data:[["Q1 2027 reforecast","Jan","Feb","Mar","Q1"],["Opening MRR"],["New MRR"],["Churned MRR"],["Closing MRR"],[],["Subscription revenue"],["Budget",885000,905000,925000,"=SUM(B8:D8)"],["Gap to budget"],[],["Status"]]},
+  {name:"Drivers",data:[["Driver","Value"],["December closing MRR (Day 1 actual)",872000],["New MRR per month",30000],["Monthly churn (% of opening MRR)","1.2%"]]}],
+ fmt:Object.assign(fmtRange("B2:E9","usd","Forecast!"),{"Drivers!B2":"usd","Drivers!B3":"usd","Drivers!B4":"pct"}),size:[11,5],
+ steps:[
+  {title:"Start from actuals",text:"January opens with December's closing MRR. In B2, link to it on the Drivers sheet.",ans:{B2:"=Drivers!B2"},uses:["Drivers!"],hint:"Type = then click the Drivers tab and B2."},
+  {title:"New and churned MRR",text:"In B3:D3, new MRR each month comes from Drivers. In B4:D4, churned MRR is the month's opening MRR × the churn rate, as a negative number.",ans:Object.assign(fillRight(3,"=Drivers!$B$3",M3),fillRight(4,"=-{c}2*Drivers!$B$4",M3)),uses:["Drivers!"],hint:"B3: =Drivers!$B$3. B4: =-B2*Drivers!$B$4. Fill both right to column D. February and March churn show $0 until the next step."},
+  {title:"Roll forward",text:"In B5:D5, closing MRR is the sum of the month's bridge. Then make February and March open with the previous month's closing MRR (C2:D2).",ans:Object.assign(fillRight(5,"=SUM({c}2:{c}4)",M3),fillRight(2,"={b}5",["C","D"])),hint:"B5: =SUM(B2:B4), Fill right. C2: =B5, Fill right to D2.",answer:"B5: =SUM(B2:B4), Fill right to D5. C2: =B5, Fill right to D2."},
+  {title:"Revenue",text:"A month's subscription revenue is about the average of opening and closing MRR. Fill B7:D7 and total the quarter in E7.",ans:Object.assign(fillRight(7,"=({c}2+{c}5)/2",M3),{E7:"=SUM(B7:D7)"}),hint:"B7: =(B2+B5)/2, Fill right to D7. E7: =SUM(B7:D7)."},
+  {title:"Gap to budget",text:"In B9:E9, show forecast minus budget for each month and the quarter.",ans:fillRight(9,"={c}7-{c}8",["B","C","D","E"]),hint:"B9: =B7-B8, Fill right to E9."},
+  {title:"Are we on track?",text:"In B11, show \"On track\" when the Q1 gap (E9) is zero or more. Otherwise show \"Gap of $12k\", with the rounded gap in thousands worked out by formula.",ans:{B11:"=IF(E9>=0,\"On track\",\"Gap of $\"&ROUND(-E9/1000,0)&\"k\")"},uses:["IF"],hint:"IF(E9>=0, \"On track\", \"Gap of $\"&ROUND(-E9/1000,0)&\"k\"). The minus turns the negative gap into a positive number for the sentence."}],
+ finish:"Day 3 done. Starting from December's actual, Q1 subscription revenue comes to about $2.70M against a $2.715M budget: a gap of about $12k. Now try Drivers B3: new MRR of $33,000 a month closes the gap. That's the question for sales on Thursday: can they add $3,000 of MRR a month?"},
+
+{id:"close-day-4",cat:"monthend",kind:"case",level:"Advanced",timer:15,name:"Day 4: Brief the CFO",fns:["SUMIFS","INDEX","MATCH","MAX","ABS","IF"],xl:["index-match","sumifs"],
+ sum:"Working day 4. Build the one-page CFO briefing: headline numbers, the biggest variance, a KPI scorecard and a headline sentence the CFO can read out.",
+ syntax:"Brief sheet + the Day 2 pack on the Data sheet",
+ why:"The CFO has ten minutes before the leadership meeting. They want the result, the one thing that moved most, the KPIs that need attention and a sentence to open with. Everything on the page has to come from the pack, so it can't drift from the numbers.",
+ args:[["SUMIFS by type","Revenue and costs from the pack"],["INDEX + MATCH + MAX","Name the biggest variance automatically"],["RAG status","Green, Amber or Red for each KPI"],["Text formulas","A headline built from live numbers"]],
+ sheets:[{name:"Brief",data:[["CFO briefing: December 2026","Actual","Budget","Variance"],["Revenue"],["Operating income"],["FY2026 operating income",295000,242000,"=B4-C4"],[],["Biggest variance"],["Its variance"],[],["KPI","Target","Actual","Better","Status"],["ARR",10400000,10460000,"Higher"],["Monthly logo churn","1%","1.2%","Lower"],["Cash runway (months)",24,23,"Higher"],[],["Headline"]]},
+  {name:"Data",data:[["P&L line","Type","Budget","Actual","Fav / (Unfav)","Size"],...LINES.map((x,i)=>[x[0],x[1],BUDGET[i],ACTUAL[i],`=IF(B${i+2}="Revenue",D${i+2}-C${i+2},C${i+2}-D${i+2})`])]}],
+ fmt:Object.assign(fmtRange("B2:D4","usd","Brief!"),{"Brief!B7":"usd","Brief!B10":"usd","Brief!C10":"usd","Brief!B11":"pct","Brief!C11":"pct","Data!C":"usd","Data!D":"usd","Data!E":"usd","Data!F":"usd"}),size:[14,6],
+ steps:[
+  {title:"Headline numbers",text:"On Brief, fill December revenue (B2:C2) and operating income (B3:C3) from the Data sheet, then the variances in D2:D3 (actual − budget).",ans:{B2:"=SUMIFS(Data!D2:D7,Data!B2:B7,\"Revenue\")",C2:"=SUMIFS(Data!C2:C7,Data!B2:B7,\"Revenue\")",B3:"=B2-SUMIFS(Data!D2:D7,Data!B2:B7,\"Cost\")",C3:"=C2-SUMIFS(Data!C2:C7,Data!B2:B7,\"Cost\")",D2:"=B2-C2",D3:"=B3-C3"},uses:["SUMIFS"],hint:"Revenue actual: =SUMIFS(Data!D2:D7, Data!B2:B7, \"Revenue\"); use column C for budget. Operating income is revenue minus the same SUMIFS for \"Cost\". D2: =B2-C2.",answer:"B2: =SUMIFS(Data!D2:D7,Data!B2:B7,\"Revenue\"), C2: the same with Data!C2:C7. B3: =B2-SUMIFS(Data!D2:D7,Data!B2:B7,\"Cost\"), C3 likewise with column C. D2: =B2-C2, D3: =B3-C3."},
+  {title:"Size of each variance",text:"On Data, fill F2:F7 with the size of each variance, ignoring whether it's good or bad.",ans:fill("Data!F2","=ABS(E{r})",2,7),uses:["Data!"],hint:"=ABS(E2), then Fill down. Click the Data tab first."},
+  {title:"Biggest variance",text:"Back on Brief, name the line with the biggest variance in B6, and show its favourable / (unfavourable) amount in B7.",ans:{B6:"=INDEX(Data!A2:A7,MATCH(MAX(Data!F2:F7),Data!F2:F7,0))",B7:"=INDEX(Data!E2:E7,MATCH(MAX(Data!F2:F7),Data!F2:F7,0))"},uses:["INDEX","MATCH"],hint:"MAX finds the biggest size; MATCH(…, 0) finds its row; INDEX returns the line name from Data!A2:A7. B7 is the same with Data!E2:E7.",answer:"B6: =INDEX(Data!A2:A7,MATCH(MAX(Data!F2:F7),Data!F2:F7,0)). B7: the same with Data!E2:E7."},
+  {title:"KPI status",text:"In E10:E12, show Green, Amber or Red. Green meets the target. Amber is within 5% of it in the wrong direction. Red is worse. Column D says whether higher or lower is better.",ans:fill("E10",RAG("{r}").replace(/\$\{r\}/g,"{r}"),10,12),uses:["IF"],hint:"Two cases in one IF: if D10=\"Higher\", Green when C10>=B10, Amber when C10>=B10*0.95. Otherwise Green when C10<=B10, Amber when C10<=B10*1.05.",answer:RAG(10)},
+  {title:"Headline",text:"In B14, build: \"December revenue was $930k, ahead of budget by $5k. Biggest variance: Subscription revenue.\" Use the cells, so it updates when the numbers do. Use \"behind\" when revenue is under budget.",ans:{B14:"=\"December revenue was $\"&ROUND(B2/1000,0)&\"k, \"&IF(D2>=0,\"ahead of\",\"behind\")&\" budget by $\"&ROUND(ABS(D2)/1000,0)&\"k. Biggest variance: \"&B6&\".\""},hint:"Join text and numbers with &: \"December revenue was $\"&ROUND(B2/1000,0)&\"k, \"&IF(D2>=0,\"ahead of\",\"behind\")&\" budget by $\"&ROUND(ABS(D2)/1000,0)&\"k. Biggest variance: \"&B6&\".\""}],
+ finish:"Close complete. The CFO opens with: December revenue $930k, $5k ahead of budget, operating income +$7k, and the year finished $53k ahead. Subscription revenue is the biggest mover (+$22k), services revenue (−$17k) is the miss to explain, churn is red and runway is amber. Four days, one story, and every number traces back to the GL you checked on Day 1."}
+];
