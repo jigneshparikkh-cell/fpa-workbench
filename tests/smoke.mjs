@@ -112,6 +112,24 @@ await check("month-end day 1: clock runs and first step checks",async()=>{
   if(!t.includes("26,000"))throw new Error(`difference shows "${t}", expected $26,000`);
 });
 
+await check("daily challenge: solve today's and the streak starts",async()=>{
+  await page.evaluate(()=>localStorage.removeItem("fp.daily.v1"));
+  await go("#daily");
+  await page.click("#ansBtn");
+  const code=await page.locator("#fb code").first().innerText();
+  const cellRef=(await page.locator("#fb b").first().innerText()).trim();
+  const m=/^([A-Z])(\d+)$/.exec(cellRef);const c=m[1].charCodeAt(0)-65,r=+m[2]-1;
+  await typeIn(r,c,code);
+  // Fill-down answers: copy to the remaining cells with Fill down
+  if(await page.locator("#fb").innerText().then(t=>t.includes("Fill down"))){await cell(r,c).click();await page.keyboard.down("Shift");for(let i=0;i<5;i++)await page.keyboard.press("ArrowDown");await page.keyboard.up("Shift");await page.click("#fillBtn")}
+  await page.click("#checkBtn");
+  await page.waitForSelector("#fb.ok",{timeout:3000});
+  const n=(await page.locator("#stk").innerText()).trim();
+  if(n!=="1")throw new Error(`streak shows ${n}, expected 1`);
+  await go("#");
+  if(!(await page.locator(".dailycard.done").count()))throw new Error("home card doesn't show today as done");
+});
+
 await check("no JavaScript errors",async()=>{if(errors.length)throw new Error(errors.join(" | "))});
 
 await browser.close();

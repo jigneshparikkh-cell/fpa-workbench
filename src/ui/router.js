@@ -5,6 +5,7 @@ import {viewCompany} from "./company.js";
 import {$, byId, releaseSheet, renderNav, viewErrors, viewHome, viewLesson, viewSandbox} from "./core.js";
 import {pathById, viewPath} from "./paths-tour.js";
 import {viewCF, viewChart, viewPivot} from "./tools-pivot-chart-cf.js";
+import {viewDaily} from "./daily.js";
 import {viewDV, viewGoalSeek, viewProgress, viewQuiz, viewScenario} from "./tools-practice.js";
 
 const current=id=>{const a=$("#"+id);if(a)a.setAttribute("aria-current","page")};
@@ -16,6 +17,8 @@ function route(){
   if(byId[h]){const l=byId[h];({pivot:viewPivot,chart:viewChart,cf:viewCF,dv:viewDV,goalseek:viewGoalSeek,scenario:viewScenario,case:viewCase}[l.kind]||viewLesson)(l)}
   else if(h==="build"){viewBuildHome();current("nav-build")}
   else if(h.startsWith("build-")&&tplById(h.slice(6))){viewBuilder(tplById(h.slice(6)));current("nav-build")}
+  else if(h==="daily"){viewDaily();current("nav-daily")}
+  else if(h.startsWith("daily-")){viewDaily(h.slice(6));current("nav-daily")}
   else if(h==="company"){viewCompany();current("nav-company")}
   else if(h==="sandbox"){viewSandbox();current("nav-sandbox")}
   else if(h==="errors"){viewErrors();current("nav-errors")}
