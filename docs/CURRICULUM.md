@@ -95,7 +95,7 @@ One-page board summary
 - **Working analyst fast track** (17): skips basics; materiality, price-volume, unit economics, scenarios, working capital and cash flow, all three cases.
 - **SaaS metrics** (7): ARR, retention, CAC, LTV, efficiency, the plan case.
 
-## Pro templates ($24 one-time; bundle with the Excel hub $39, proposed)
+## Pro templates ($24 one-time; bundle with the Excel hub $39)
 - **Budget vs actual pack**: favourable variances, %, materiality flags, operating income, chart.
 - **SaaS ARR plan**: 12-month driver-based plan with ARR bridge, revenue, gross profit, CAC, payback.
 

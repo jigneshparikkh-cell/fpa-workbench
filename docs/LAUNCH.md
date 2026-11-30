@@ -27,7 +27,7 @@ Blockers before taking money:
 - [ ] Privacy policy, terms, refund policy pages
 - [ ] Move lessons to real URLs for search (docs/ARCHITECTURE.md, "Known limits")
 
-## Bundle: Pro for both products ($39 one-time, proposed)
+## Bundle: Pro for both products ($39 one-time, agreed 2026-11-30)
 
 Formula Workbench Pro ($24) + FP&A Workbench Pro ($24) together for $39, about
 19% off buying both. The Pro dialog on each site already shows a "Get both"
