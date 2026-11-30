@@ -92,6 +92,14 @@ await check("SaaS plan template downloads too",async()=>{
   if(!zip.file("xl/worksheets/sheet2.xml"))throw new Error("expected two sheets");
 });
 
+await check("board chart lesson can be solved",async()=>{
+  await go("#board-charts");
+  await page.click('.seg .btn[data-t="line"]');
+  await page.check("#ser-Plan");
+  await page.click("#checkBtn");
+  await page.waitForSelector("#fb.ok",{timeout:3000});
+});
+
 await check("no JavaScript errors",async()=>{if(errors.length)throw new Error(errors.join(" | "))});
 
 await browser.close();
