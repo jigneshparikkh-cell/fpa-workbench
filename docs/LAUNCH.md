@@ -42,6 +42,13 @@ Before selling it:
 - [ ] Bundle checkout product in Lemon Squeezy or Stripe, with its link in `VITE_BUNDLE_CHECKOUT_URL`
 - [ ] Decide upgrades: someone who bought one product pays the $15 difference for the other
 
+## Commentary coach AI feedback (Pro)
+
+- [ ] Deploy the grading service from [AI-GRADING.md](AI-GRADING.md) with the API key on the server only
+- [ ] Set `VITE_COACH_API_URL`
+- [ ] The service checks the Pro licence and rate-limits each user
+- [ ] Privacy policy says commentary text is sent to an AI provider for grading
+
 ## Step 3: more templates
 
 Add an entry to `src/builder/templates.js`; the builder, preview and `.xlsx`

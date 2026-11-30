@@ -112,9 +112,28 @@ Key numbers: the GL is $26,000 over the trial balance until duplicate J-1210 is
 excluded; December operating income $9,000 vs $2,000 budget; FY2026 operating income
 $295,000 vs $242,000; Q1 2027 forecast gap about $12k, closed by new MRR of $33,000 a month.
 
+## 10. Interview prep
+Timed cases modelled on real FP&A interview exercises. Each has a target time (an
+optional interview clock) and three follow-up questions with model answers, which
+the learner reveals after answering out loud.
+
+| Case | Steps | Target | Level |
+|---|---|---|---|
+| Walk me through this variance (signs, price vs volume, lead with the miss) | 5 | 12 min | Intermediate |
+| Link the three statements, fast (incl. the "$10 of depreciation" question) | 4 | 15 min | Advanced |
+| Screen a SaaS company's metrics (Fernway: growth, NRR, CAC, payback, LTV:CAC, verdict) | 5 | 15 min | Intermediate |
+| Should we hire 10 more sales reps? (ramp, attainment, recommendation) | 4 | 15 min | Advanced |
+
+Fernway is a second, fictional company used only in the screening case, so its
+numbers don't need to match Cloudberry's.
+
+## Practice features
+- **Daily challenge** (`#daily`): one 5-minute task a day from a pool of 21 ("Fix it" or quick calc), with a streak, best streak and last-7-days view. Stored in the browser.
+- **Commentary coach** (`#coach`): 5 variances with budget-owner notes. The learner writes the commentary. A free rubric check scores six criteria (size, direction, cause, timing vs permanent, next step, length). AI feedback is Pro and needs a grading service (docs/AI-GRADING.md).
+
 ## Learning paths
 - **New to FP&A** (18 lessons): foundations to a first variance pack.
-- **Working analyst fast track** (27): skips basics; materiality, price-volume, unit economics, scenarios, working capital and cash flow, board reporting, all four cases and the four-day month-end simulation.
+- **Working analyst fast track** (31): skips basics; materiality, price-volume, unit economics, scenarios, working capital and cash flow, board reporting, all four cases, the four-day month-end simulation and the four interview cases.
 - **SaaS metrics** (7): ARR, retention, CAC, LTV, efficiency, the plan case.
 
 ## Pro templates ($24 one-time; bundle with the Excel hub $39)

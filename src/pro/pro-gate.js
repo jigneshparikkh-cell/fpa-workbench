@@ -28,16 +28,19 @@ const PRO={
   key:"fp.pro.v1"
 };
 function isPro(){return lsGet(PRO.key,false)===true}
-function requirePro(then){if(!PRO.enabled||isPro())return then();openProDialog(then)}
-function openProDialog(then){
+/* ctx lets a feature describe itself in the dialog; the default is the workbook download. */
+const DOWNLOAD={title:"Download your workbook",intro:"Building on the site is free. Pro lets you download a real Excel file to keep and share:",
+  perks:["Working formulas that recalculate when you change the data","Formatting, frozen headers and filters","Dropdown lists and red highlights","Native Excel charts"]};
+function requirePro(then,ctx){if(!PRO.enabled||isPro())return then();openProDialog(then,ctx||DOWNLOAD)}
+function openProDialog(then,ctx){
   const back=document.activeElement;const ov=document.createElement("div");ov.className="modal-ov";
   ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="proT">
-    <div class="eyebrow">Pro</div><h2 id="proT" style="margin-top:4px">Download your workbook</h2>
-    <p>Building on the site is free. Pro lets you download a real Excel file to keep and share:</p>
-    <ul class="tips"><li>Working formulas that recalculate when you change the data</li><li>Formatting, frozen headers and filters</li><li>Dropdown lists and red highlights</li><li>Native Excel charts</li></ul>
+    <div class="eyebrow">Pro</div><h2 id="proT" style="margin-top:4px">${esc(ctx.title)}</h2>
+    <p>${esc(ctx.intro)}</p>
+    <ul class="tips">${ctx.perks.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     <div class="actions" style="margin-top:14px">${PRO.checkoutUrl?`<a class="btn primary" href="${esc(PRO.checkoutUrl)}" target="_blank" rel="noopener">Upgrade to Pro${PRO.priceLabel?" · "+esc(PRO.priceLabel):""}</a>`:`<button class="btn primary" type="button" disabled>Upgrade to Pro${PRO.priceLabel?" · "+esc(PRO.priceLabel):""} (coming soon)</button>`}<button class="btn" type="button" data-close>Not now</button></div>
     ${PRO.bundleEnabled?`<div class="bundlebox"><b>Learning Excel too?</b> Get Pro for both Formula Workbench and FP&amp;A Workbench in one purchase.<br>${PRO.bundleUrl?`<a class="btn" href="${esc(PRO.bundleUrl)}" target="_blank" rel="noopener" style="margin-top:8px">Get both${PRO.bundleLabel?" · "+esc(PRO.bundleLabel):""}</a>`:`<button class="btn" type="button" disabled style="margin-top:8px">Get both${PRO.bundleLabel?" · "+esc(PRO.bundleLabel):""} (coming soon)</button>`}</div>`:""}
-    ${PRO.testUnlock?`<div class="testbox"><b>Testing only.</b> Payments aren't connected yet. This unlocks downloads in this browser so the export can be tested. Remove it before launch.<br><button class="btn" type="button" id="proTest" style="margin-top:8px">Unlock downloads for testing</button></div>`:""}
+    ${PRO.testUnlock?`<div class="testbox"><b>Testing only.</b> Payments aren't connected yet. This unlocks Pro features in this browser so they can be tested. Remove it before launch.<br><button class="btn" type="button" id="proTest" style="margin-top:8px">Unlock Pro for testing</button></div>`:""}
   </div>`;
   document.body.appendChild(ov);
   const close=()=>{ov.remove();back&&back.focus&&back.focus()};

@@ -130,6 +130,17 @@ await check("daily challenge: solve today's and the streak starts",async()=>{
   if(!(await page.locator(".dailycard.done").count()))throw new Error("home card doesn't show today as done");
 });
 
+await check("commentary coach grades a written comment",async()=>{
+  await go("#coach-services-dec");
+  await page.fill("#cm","Services revenue was $17k (22.7%) below budget. Two signed onboarding projects moved to January, so most of it is timing; we expect January to be $14k above budget.");
+  await page.click("#ckBtn");
+  const t=await page.locator(".coachres .lbl").innerText();
+  if(!/6 of 6/i.test(t))throw new Error(`score shows "${t}"`);
+  await page.click("#aiBtn");
+  await page.waitForTimeout(200);
+  if(!(await page.locator(".modal, dialog[open], .prodlg, #fb").count()))throw new Error("AI button did nothing");
+});
+
 await check("no JavaScript errors",async()=>{if(errors.length)throw new Error(errors.join(" | "))});
 
 await browser.close();
