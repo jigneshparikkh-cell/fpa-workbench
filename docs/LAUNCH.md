@@ -27,20 +27,30 @@ Blockers before taking money:
 - [ ] Privacy policy, terms, refund policy pages
 - [ ] Move lessons to real URLs for search (docs/ARCHITECTURE.md, "Known limits")
 
-## Bundle: Pro for both products ($39 one-time, agreed 2026-11-30)
+## Bundle: Pro for all three products ($49 one-time, agreed 2026-12-01)
 
-Formula Workbench Pro ($24) + FP&A Workbench Pro ($24) together for $39, about
-19% off buying both. The Pro dialog on each site already shows a "Get both"
-option (`VITE_BUNDLE_*` in `.env.example`); it says "coming soon" until a
-checkout link is set.
+Formula Workbench Pro ($24), FP&A Workbench Pro ($24) and Valuation Workbench
+Pro ($24) together for $49, about 32% off buying all three ($72). This
+replaces the earlier $39 Excel + FP&A bundle, which is no longer offered.
+The Pro dialog on every site shows a "Get all three" option (`VITE_BUNDLE_*`
+in `.env.example`); it says "coming soon" until a checkout link is set.
+
+Upgrades (agreed 2026-12-01): the upgrade price is whatever is left of $49
+after what the person has already paid, so nobody pays more than $49 in total.
+
+| Already owns | Already paid | Upgrade to all three |
+|---|---|---|
+| One product | $24 | $25 |
+| Two products, bought separately | $48 | $1 |
+| The old $39 Excel + FP&A bundle | $39 | $10 |
 
 Before selling it:
 
-- [ ] One account system shared by both sites (same sign-in provider and user id)
-- [ ] The webhook records which products a purchase covers: `excel`, `fpa`, or both
+- [ ] One account system shared by all three sites (same sign-in provider and user id)
+- [ ] The webhook records which products a purchase covers (`excel`, `fpa`, `valuation`) and the amount paid
 - [ ] `isPro()` on each site asks the shared server whether this user owns that product
 - [ ] Bundle checkout product in Lemon Squeezy or Stripe, with its link in `VITE_BUNDLE_CHECKOUT_URL`
-- [ ] Decide upgrades: someone who bought one product pays the $15 difference for the other
+- [ ] Upgrade checkout that charges $49 minus what the buyer has already paid
 
 ## Commentary coach AI feedback (Pro)
 
